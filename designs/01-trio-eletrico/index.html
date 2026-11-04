@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros — Conceito 1: Trio Elétrico</title>
+<meta name="description" content="Protótipo de design: a página da banda Óculos Escuros como um trio elétrico em percurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="proto-bar" role="note">Protótipo · Conceito 1 de 4 · datas, faixas e vídeo são de demonstração · <a href="../index.html">ver todos</a></div>
+
+<header class="top">
+  <a class="top__brand" href="#inicio" aria-label="Óculos Escuros — início">
+    <picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt=""></picture>
+  </a>
+  <nav aria-label="Principal">
+    <ul class="drums">
+      <li><a class="drum drum--y" href="#percurso">Agenda</a></li>
+      <li><a class="drum drum--p" href="#som">Som</a></li>
+      <li><a class="drum drum--g" href="#ao-vivo">Ao vivo</a></li>
+      <li><a class="drum drum--c" href="#contratar">Contratar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__rays" aria-hidden="true"></div>
+    <h1 id="hero-title" class="hero__logo">
+      <picture>
+        <source srcset="../assets/logo-640.webp 640w, ../assets/logo-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 640px" type="image/webp">
+        <img src="../assets/logo-640.png" width="640" height="535" alt="Óculos Escuros">
+      </picture>
+    </h1>
+
+    <div class="float" aria-label="Trio elétrico">
+      <div class="float__speakers" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="led">
+        <p class="led__label">Próxima paragem <span class="tag">demo</span></p>
+        <div class="led__track" data-marquee>
+          <p class="led__text">Sáb 6 fev · Bloco da Ribeira · Porto ✺ Sáb 12 jun · Arraial do Largo · Lisboa ✺ Sex 25 jun · Festa da Vila · Setúbal ✺&nbsp;</p>
+          <p class="led__text" aria-hidden="true">Sáb 6 fev · Bloco da Ribeira · Porto ✺ Sáb 12 jun · Arraial do Largo · Lisboa ✺ Sex 25 jun · Festa da Vila · Setúbal ✺&nbsp;</p>
+        </div>
+        <button class="led__pause" type="button" aria-pressed="false" data-marquee-toggle>Parar letreiro</button>
+      </div>
+      <div class="float__wheels" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="hero__ctas">
+      <a class="btn btn--y" href="#percurso">Ver o percurso</a>
+      <a class="btn btn--ghost" href="#contratar">Contratar o trio</a>
+    </div>
+  </section>
+
+  <section class="route" id="percurso" aria-labelledby="percurso-title">
+    <div class="wrap route__head">
+      <div>
+        <p class="eyebrow">Agenda 2027 · demonstração</p>
+        <h2 id="percurso-title">O percurso</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por tipo de evento">
+        <button type="button" data-filter="todos" aria-pressed="true">Tudo</button>
+        <button type="button" data-filter="arraial" aria-pressed="false">Arraiais</button>
+        <button type="button" data-filter="festival" aria-pressed="false">Festivais</button>
+        <button type="button" data-filter="bloco" aria-pressed="false">Bloco de rua</button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-count></p>
+    </div>
+
+    <div class="route__rail">
+      <ol class="stops" tabindex="0" aria-label="Datas de demonstração, desliza na horizontal">
+        <li class="stop" data-tipo="bloco">
+          <p class="stop__date"><span>06</span>fev</p>
+          <h3>Bloco da Ribeira</h3><p class="stop__place">Porto</p>
+          <p class="stop__type">Bloco de rua</p>
+          <button class="stop__cal" type="button" data-ics data-date="2027-02-06" data-title="Bloco da Ribeira" data-place="Porto">Adicionar ao calendário</button>
+        </li>
+        <li class="stop" data-tipo="arraial">
+          <p class="stop__date"><span>12</span>jun</p>
+          <h3>Arraial do Largo</h3><p class="stop__place">Lisboa</p>
+          <p class="stop__type">Arraial</p>
+          <button class="stop__cal" type="button" data-ics data-date="2027-06-12" data-title="Arraial do Largo" data-place="Lisboa">Adicionar ao calendário</button>
+        </li>
+        <li class="stop" data-tipo="festival">
+          <p class="stop__date"><span>25</span>jun</p>
+          <h3>Festa da Vila</h3><p class="stop__place">Setúbal</p>
+          <p class="stop__type">Festival</p>
+          <button class="stop__cal" type="button" data-ics data-date="2027-06-25" data-title="Festa da Vila" data-place="Setúbal">Adicionar ao calendário</button>
+        </li>
+        <li class="stop" data-tipo="festival">
+          <p class="stop__date"><span>10</span>jul</p>
+          <h3>Praia Fluvial Fest</h3><p class="stop__place">Coimbra</p>
+          <p class="stop__type">Festival</p>
+          <button class="stop__cal" type="button" data-ics data-date="2027-07-10" data-title="Praia Fluvial Fest" data-place="Coimbra">Adicionar ao calendário</button>
+        </li>
+        <li class="stop" data-tipo="arraial">
+          <p class="stop__date"><span>07</span>ago</p>
+          <h3>Noite de Verão</h3><p class="stop__place">Faro</p>
+          <p class="stop__type">Arraial</p>
+          <button class="stop__cal" type="button" data-ics data-date="2027-08-07" data-title="Noite de Verão" data-place="Faro">Adicionar ao calendário</button>
+        </li>
+        <li class="stop stop--you">
+          <p class="stop__date"><span>?</span>a tua data</p>
+          <h3>A tua festa</h3><p class="stop__place">Onde quiseres</p>
+          <a class="btn btn--y btn--sm" href="#contratar">Pedir esta paragem</a>
+        </li>
+      </ol>
+      <div class="rail-nav">
+        <button type="button" data-rail="-1" aria-label="Paragens anteriores">←</button>
+        <button type="button" data-rail="1" aria-label="Paragens seguintes">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sound" id="som" aria-labelledby="som-title">
+    <div class="wrap sound__grid">
+      <div class="pad-block">
+        <p class="eyebrow">Experimenta</p>
+        <h2 id="som-title">Toca a conga</h2>
+        <p class="lede">Som sintetizado no teu navegador, só toca quando carregas. Teclas <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> com o pad em foco.</p>
+        <div class="pad" data-pad tabindex="0" role="group" aria-label="Pad de percussão">
+          <button type="button" class="hit hit--y" data-hit="grave" data-key="a"><span>Grave</span><kbd>A</kbd></button>
+          <button type="button" class="hit hit--p" data-hit="aguda" data-key="s"><span>Aguda</span><kbd>S</kbd></button>
+          <button type="button" class="hit hit--c" data-hit="tapa" data-key="d"><span>Tapa</span><kbd>D</kbd></button>
+          <button type="button" class="hit hit--b" data-hit="agogo" data-key="f"><span>Agogô</span><kbd>F</kbd></button>
+          <button type="button" class="hit hit--g" data-hit="ganza" data-key="g"><span>Ganzá</span><kbd>G</kbd></button>
+        </div>
+      </div>
+
+      <div class="tracks">
+        <p class="eyebrow">Repertório · demonstração</p>
+        <h3>No trio esta época</h3>
+        <ol class="tracklist">
+          <li><span class="t-name">Sol na Lente</span><span class="t-meta">Áudio por ligar</span></li>
+          <li><span class="t-name">Conga da Esquina</span><span class="t-meta">Áudio por ligar</span></li>
+          <li><span class="t-name">Hibisco</span><span class="t-meta">Áudio por ligar</span></li>
+        </ol>
+        <p class="small">No site final cada faixa liga ao Spotify, Apple Music ou YouTube a partir do Payload.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="live" id="ao-vivo" aria-labelledby="live-title">
+    <div class="wrap">
+      <p class="eyebrow">Ao vivo</p>
+      <h2 id="live-title">Visto de cima do trio</h2>
+      <div class="screen">
+        <button class="screen__play" type="button" data-video aria-pressed="false">
+          <span class="screen__icon" aria-hidden="true">▶</span>
+          <span>Ver vídeo ao vivo <span class="tag">demo</span></span>
+        </button>
+        <p class="screen__note" data-video-note aria-live="polite">Nada carrega até carregares em ver.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hire" id="contratar" aria-labelledby="hire-title">
+    <div class="wrap hire__grid">
+      <div>
+        <p class="eyebrow">Contratar</p>
+        <h2 id="hire-title">Leva o trio à tua festa</h2>
+        <p class="lede">Arraiais, festivais, casamentos, festas de empresa. Diz-nos quando e onde — respondemos com formato e orçamento.</p>
+        <p class="small">Agência e contactos diretos entram aqui quando forem confirmados.</p>
+      </div>
+      <form class="form" data-booking>
+        <label for="c1-nome">Nome<input id="c1-nome" name="nome" autocomplete="name" required></label>
+        <label for="c1-email">Email<input id="c1-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="c1-tipo">Tipo de evento
+          <select id="c1-tipo" name="tipo" required>
+            <option value="">Escolhe…</option><option>Arraial / festa popular</option><option>Festival</option><option>Casamento</option><option>Evento de empresa</option><option>Outro</option>
+          </select>
+        </label>
+        <label for="c1-data">Data<input id="c1-data" name="data" type="date" required></label>
+        <label class="full" for="c1-local">Localidade<input id="c1-local" name="local" required></label>
+        <label class="full" for="c1-msg">Conta-nos mais (opcional)<textarea id="c1-msg" name="mensagem" rows="3"></textarea></label>
+        <button class="btn btn--c full" type="submit">Pedir proposta</button>
+        <p class="form__status full" data-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <p class="foot__big">Óculos postos.<br>Segue o trio.</p>
+    <div>
+      <a class="insta" href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram · @axeoculosescuros</a>
+      <p class="small">© <span data-year></span> Óculos Escuros · Protótipo de design. Datas, faixas e vídeo são fictícios.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

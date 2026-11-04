@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · variações Holofote 09–11 · comparação</title>
+<style>
+:root { color-scheme: light dark; --foreground: CanvasText; --muted: color-mix(in srgb, CanvasText 65%, transparent); --card: color-mix(in srgb, CanvasText 4%, transparent); --border: color-mix(in srgb, CanvasText 18%, transparent); --radius: 12px; --font-sans: ui-sans-serif, system-ui, sans-serif; }
+html, body { background: transparent; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+.cx { --r: var(--radius, 12px); background: transparent; color: var(--foreground, #16161d); font: 400 14px/1.5 var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); }
+.cx img { display: block; max-width: 100%; }
+.cx button { font: inherit; color: inherit; cursor: pointer; }
+.cx :focus-visible { outline: 2px solid #4a76ff; outline-offset: 2px; }
+
+/* Separadores */
+.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr .82fr; gap: 6px; margin-bottom: 10px; }
+.tab { text-align: left; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--border, rgba(127, 127, 127, .28)); background: var(--card, transparent); display: flex; flex-direction: column; gap: 1px; transition: border-color .2s; }
+.tab b { font-size: 13px; }
+.tab small { font-size: 11px; color: var(--muted, #6b6b78); line-height: 1.3; }
+.tab[aria-selected="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.tab.base { border-style: dashed; }
+.badge { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 99px; background: #ffc21a; color: #160f00; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+
+/* Maqueta grande: cada .mock define o seu display; aqui só a moldura */
+.stage { position: relative; }
+.mock { position: relative; height: 780px; border-radius: var(--r); overflow: hidden; }
+.mock[hidden] { display: none; }
+.mock * { margin: 0; }
+.cond { font-family: "Big Shoulders Display", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Arial Narrow", "DejaVu Sans Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-stretch: condensed; }
+.mono { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+.ill { position: absolute; z-index: 6; right: 6px; bottom: 5px; font: 400 8px/1 ui-monospace, monospace; padding: 2px 4px; border-radius: 3px; background: rgba(0, 0, 0, .55); color: #fff; }
+.pillx { display: inline-block; padding: 5px 9px; border-radius: 99px; font-size: 8.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.p-sun { background: #ffc21a; color: #160f00; }
+.p-line { border: 1px solid rgba(244, 241, 232, .4); color: #f4f1e8; }
+
+/* Legenda */
+.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 18px; margin: 12px 0 14px; }
+.about h3 { margin: 0 0 2px; font-size: 17px; grid-column: 1 / -1; }
+.about p { margin: 0; color: var(--muted, #6b6b78); font-size: 12.5px; }
+.about p b { color: var(--foreground, #16161d); font-weight: 600; }
+.chips { display: flex; gap: 4px; margin-top: 4px; }
+.chips i { width: 22px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .3); }
+
+/* Miniaturas: span com display:block para ter largura; o clone mantém o display da sua maqueta */
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.th { padding: 0; border: 0; background: none; text-align: left; }
+.th-box { display: block; position: relative; aspect-ratio: 728 / 780; border-radius: calc(var(--r) * .7); overflow: hidden; box-shadow: 0 0 0 1px var(--border, rgba(127, 127, 127, .28)); transition: box-shadow .2s, transform .2s; }
+.th:hover .th-box { transform: translateY(-2px); }
+.th[aria-current="true"] .th-box { box-shadow: 0 0 0 2px currentColor; }
+.th-scale { display: block; position: absolute; left: 0; top: 0; width: 728px; transform-origin: 0 0; pointer-events: none; }
+.th-fallback { position: absolute; inset: 0; display: grid; align-content: end; padding: 8px; color: #fff; font-weight: 700; font-size: 12px; background-size: cover; background-position: center; }
+.lbl { display: block; margin-top: 5px; font-size: 12px; font-weight: 600; }
+.lbl small { display: block; font-weight: 400; color: var(--muted, #6b6b78); font-size: 11px; }
+
+/* ================= 09 Ribalta ================= */
+.m09 { display: block; background: #070a1f; color: #f4f1e8; font-family: "Liberation Sans", Arial, sans-serif; }
+.m09 .hero { position: relative; height: 392px; display: grid; grid-template-columns: minmax(0, 1fr) 170px; align-items: center; gap: 12px; padding: 66px 16px 26px; overflow: hidden; isolation: isolate; }
+.m09 .hero > img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.m09 .hero > img.dim { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.2) brightness(.3); }
+.m09 .hero > img.lit { z-index: -2;
+  -webkit-mask-image: conic-gradient(from 160deg at 18% -6%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 168deg at 50% -10%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 185deg at 82% -6%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg);
+          mask-image: conic-gradient(from 160deg at 18% -6%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 168deg at 50% -10%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 185deg at 82% -6%, transparent 0deg, #000 4deg, #000 15deg, transparent 19deg, transparent 360deg); }
+.m09 .hero > .haze { position: absolute; inset: 0; z-index: -1; background: conic-gradient(from 160deg at 18% -6%, transparent 0deg, rgba(220, 228, 255, .14) 4deg, rgba(220, 228, 255, .14) 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 168deg at 50% -10%, transparent 0deg, rgba(220, 228, 255, .14) 4deg, rgba(220, 228, 255, .14) 15deg, transparent 19deg, transparent 360deg), conic-gradient(from 185deg at 82% -6%, transparent 0deg, rgba(220, 228, 255, .14) 4deg, rgba(220, 228, 255, .14) 15deg, transparent 19deg, transparent 360deg), linear-gradient(180deg, rgba(7, 10, 31, .6), transparent 22%, transparent 64%, #070a1f); }
+.m09 .truss { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(244, 241, 232, .16); }
+.m09 .truss i { position: absolute; top: -3px; width: 10px; height: 7px; border-radius: 0 0 5px 5px; background: #f4f1e8; box-shadow: 0 0 14px 4px rgba(255, 238, 190, .6); }
+.m09 .nav { position: absolute; z-index: 3; top: 12px; left: 16px; right: 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.m09 .nav > .l { justify-self: end; display: flex; gap: 16px; }
+.m09 .nav > .r { display: flex; gap: 16px; }
+.m09 .nav > img { width: 54px; height: auto; }
+.m09 .nav > .pillx { position: absolute; right: 0; }
+.m09 .copy { text-align: center; display: grid; justify-items: center; }
+.m09 .kick { display: flex; gap: 6px; align-items: center; font: 400 8px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.m09 .kick i { width: 7px; height: 7px; border-radius: 50%; background: #ff3f8e; box-shadow: 0 0 0 4px rgba(255, 63, 142, .25); }
+.m09 h4 { font-size: 92px; line-height: .8; font-weight: 900; letter-spacing: .01em; text-shadow: 0 0 30px rgba(255, 205, 110, .35); }
+.m09 h4 span { display: block; }
+.m09 .lede { margin-top: 12px; max-width: 300px; font-size: 10.5px; color: #dfe2f3; }
+.m09 .ctas { display: flex; gap: 6px; margin-top: 12px; }
+.m09 .rail { padding: 10px 10px 8px; border: 1px solid rgba(244, 241, 232, .16); border-radius: 14px; background: rgba(7, 10, 31, .6); }
+.m09 .rail > small { display: block; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #a5abcb; margin-bottom: 6px; }
+.m09 .rg { display: grid; grid-template-columns: 30px 1fr; gap: 0 8px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(244, 241, 232, .14); }
+.m09 .rg b { grid-row: span 2; font-size: 22px; line-height: .8; color: #ffc21a; }
+.m09 .rg strong { font-size: 13px; line-height: 1; }
+.m09 .rg span { font-size: 8px; color: #a5abcb; }
+.m09 .rail > em { display: block; margin-top: 4px; font-style: normal; font-size: 8px; font-weight: 700; color: #ffc21a; letter-spacing: .08em; text-transform: uppercase; }
+.m09 .stop { position: absolute; left: 16px; bottom: 8px; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(244, 241, 232, .2); border-radius: 99px; padding: 3px 6px; }
+.m09 .board { padding: 14px 16px 0; text-align: center; }
+.m09 .board h5 { font-size: 46px; line-height: .8; font-weight: 900; }
+.m09 .ctl { display: flex; justify-content: center; gap: 6px; margin: 8px 0 4px; font-size: 7.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.m09 .ctl span { padding: 4px 7px; border-radius: 99px; }
+.m09 .ctl .on { background: #f4f1e8; color: #070a1f; }
+.m09 .ctl .f { border: 1px solid #ffc21a; color: #ffc21a; }
+.m09 .mo { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 400 7.5px/1 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #ff3f8e; }
+.m09 .mo::after { content: ""; flex: 1; height: 1px; background: rgba(244, 241, 232, .14); }
+.m09 .rw { position: relative; display: grid; grid-template-columns: 54px 1fr 1fr auto; align-items: center; gap: 12px; padding: 7px 8px; margin-top: 3px; border-radius: 10px; overflow: hidden; isolation: isolate; text-align: left; border-bottom: 1px solid rgba(244, 241, 232, .1); }
+.m09 .rw > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.m09 .rw.hot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 10, 31, .92), rgba(7, 10, 31, .6) 50%, rgba(7, 10, 31, .88)); }
+.m09 .rw .d { font-size: 26px; line-height: .8; }
+.m09 .rw .d small { display: block; font: 400 6.5px/1.3 ui-monospace, monospace; color: #a5abcb; letter-spacing: .08em; }
+.m09 .rw .c { font-size: 24px; line-height: .9; }
+.m09 .rw.hot .c { color: #ffc21a; }
+.m09 .rw em { font-style: normal; font-size: 9px; color: #a5abcb; }
+.m09 .check { margin: 14px 16px 0; padding: 12px 14px; border-radius: 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; background: linear-gradient(90deg, rgba(15, 21, 56, .95), rgba(15, 21, 56, .6)), url(/var/www/node/oculosescuro/designs/assets/photos/hands-daylight-1000.webp) center / cover; border: 1px solid rgba(244, 241, 232, .14); }
+.m09 .check h6 { grid-row: span 2; font-size: 30px; line-height: .82; font-weight: 900; }
+.m09 .ck { display: flex; gap: 6px; align-items: center; }
+.m09 .ck .in { flex: 1; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(244, 241, 232, .3); font: 400 10px/1 ui-monospace, monospace; background: rgba(255, 255, 255, .05); }
+.m09 .ck-out { font-size: 9px; color: #ffc21a; display: flex; gap: 5px; align-items: center; }
+.m09 .ck-out::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ================= 10 Bastidores ================= */
+.m10 { display: block; background: #070a1f; color: #f4f1e8; font-family: "Liberation Sans", Arial, sans-serif; }
+.m10 .nav { position: absolute; z-index: 4; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; gap: 14px; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.m10 .nav > img { width: 46px; height: auto; margin-right: auto; }
+.m10 .split { display: grid; grid-template-columns: 42% 58%; height: 368px; }
+.m10 .copy { padding: 62px 14px 14px 16px; display: flex; flex-direction: column; justify-content: center; }
+.m10 .kick { display: flex; gap: 6px; align-items: center; font: 400 8px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.m10 .kick i { width: 7px; height: 7px; border-radius: 50%; background: #ff3f8e; }
+.m10 h4 { font-size: 76px; line-height: .8; font-weight: 900; }
+.m10 h4 span { display: block; }
+.m10 h4 .acc { color: #ffc21a; }
+.m10 .lede { margin-top: 10px; font-size: 10px; color: #d9dcef; max-width: 250px; }
+.m10 .sat-l { margin-top: 12px; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #a5abcb; }
+.m10 .sats { display: flex; gap: 5px; margin-top: 6px; }
+.m10 .sats > span { display: grid; gap: 3px; padding: 5px 7px 6px; border-radius: 8px; border: 1px solid rgba(244, 241, 232, .28); }
+.m10 .sats b { font-size: 15px; line-height: .85; }
+.m10 .sats small { font: 400 6px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #5be3a0; }
+.m10 .sats .pre small { color: #ffc21a; }
+.m10 .sats .on { background: #ffc21a; border-color: #ffc21a; color: #160f00; }
+.m10 .sats .on small { color: #160f00; }
+.m10 .photo { position: relative; overflow: hidden; }
+.m10 .photo > img.main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+.m10 .photo > .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 10, 31, .55), transparent 30%), linear-gradient(0deg, rgba(7, 10, 31, .6), transparent 35%); }
+.m10 .photo > .slit { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #fff8dc; box-shadow: 0 0 18px 6px rgba(255, 214, 120, .5); }
+.m10 .photo > img.inset { position: absolute; left: 14px; bottom: 28px; width: 94px; height: 118px; object-fit: cover; border: 4px solid #070a1f; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 16px 30px rgba(0, 0, 0, .55); }
+.m10 .db { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; padding: 14px 16px 0; background: linear-gradient(180deg, #070a1f, #0f1538); height: 352px; }
+.m10 .dh { display: flex; align-items: baseline; gap: 10px; }
+.m10 .dh b { font-size: 34px; line-height: .8; font-weight: 900; }
+.m10 .dh small { font: 400 7px/1.2 ui-monospace, monospace; color: #a5abcb; }
+.m10 .mh { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.m10 .mh b { font-size: 20px; margin-right: auto; }
+.m10 .mh i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(244, 241, 232, .2); font-style: normal; font-size: 9px; display: grid; place-items: center; }
+.m10 .lg { display: flex; gap: 10px; margin: 5px 0 6px; font: 400 6.5px/1 ui-monospace, monospace; color: #a5abcb; }
+.m10 .lg span { display: flex; gap: 3px; align-items: center; }
+.m10 .lg i { width: 8px; height: 8px; border-radius: 2px; }
+.m10 .g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.m10 .g > .w { font: 400 6.5px/1 ui-monospace, monospace; color: #a5abcb; padding: 0 3px 2px; text-transform: uppercase; }
+.m10 .g > .c { position: relative; height: 32px; padding: 3px 4px; border-radius: 5px; background: rgba(255, 255, 255, .03); font: 400 7.5px/1 ui-monospace, monospace; color: #a5abcb; overflow: hidden; }
+.m10 .g > .c.we { background: rgba(74, 118, 255, .12); }
+.m10 .g > .c.gig { color: #ffc21a; border: 1px solid rgba(255, 194, 26, .7); background-size: cover; background-position: center; }
+.m10 .g > .c.gig::after { content: attr(data-city); position: absolute; left: 4px; bottom: 3px; font: 800 9px/1 "Liberation Sans Narrow", "Arial Narrow", sans-serif; text-transform: uppercase; color: #fff; }
+.m10 .g > .c.pick { background: #5be3a0; color: #04140b; }
+.m10 .g > .c.pick::after { content: "pedir"; position: absolute; left: 4px; bottom: 3px; font-size: 6.5px; }
+.m10 .g > .c.pre { background: repeating-linear-gradient(135deg, rgba(255, 194, 26, .2) 0 3px, transparent 3px 7px); border: 1px solid rgba(255, 194, 26, .4); color: #f4f1e8; }
+.m10 .g > .pad { height: 32px; }
+.m10 .card { align-self: start; padding: 12px; border-radius: 16px; background: #0c1130; border: 1px solid rgba(244, 241, 232, .14); }
+.m10 .card > small { font: 400 7px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffc21a; }
+.m10 .card h6 { font-size: 22px; line-height: .9; font-weight: 900; margin: 4px 0 8px; }
+.m10 .pk { display: flex; gap: 8px; align-items: center; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(244, 241, 232, .14); }
+.m10 .pk-c { width: 40px; text-align: center; border-radius: 6px; overflow: hidden; background: #f4f1e8; color: #070a1f; }
+.m10 .pk-c small { display: block; background: #ff3f8e; color: #070a1f; font: 400 6px/1 ui-monospace, monospace; padding: 3px 0; text-transform: uppercase; }
+.m10 .pk-c b { display: block; font-size: 20px; line-height: 1.1; }
+.m10 .pk p { font-size: 8.5px; line-height: 1.3; }
+.m10 .pk p span { color: #5be3a0; }
+.m10 .stp { display: flex; gap: 4px; margin: 9px 0 7px; }
+.m10 .stp span { flex: 1; border-top: 2px solid rgba(244, 241, 232, .2); padding-top: 3px; font-size: 6.5px; color: #a5abcb; }
+.m10 .stp .on { border-color: #ffc21a; color: #f4f1e8; }
+.m10 .chp { display: flex; flex-wrap: wrap; gap: 3px; }
+.m10 .chp span { padding: 3px 6px; border-radius: 99px; border: 1px solid rgba(244, 241, 232, .25); font-size: 7.5px; }
+.m10 .chp .on { background: #ffc21a; border-color: #ffc21a; color: #160f00; }
+.m10 .fl { margin-top: 7px; font-size: 7px; font-weight: 700; }
+.m10 .fl span { display: block; margin-top: 3px; padding: 5px 6px; border-radius: 6px; border: 1px solid rgba(244, 241, 232, .25); font: 400 8px/1 ui-monospace, monospace; }
+.m10 .fl em { display: block; margin-top: 3px; font-style: normal; font-size: 7px; color: #5be3a0; }
+.m10 .card .pillx { margin-top: 9px; float: right; }
+
+/* ================= 11 Plano-Sequência ================= */
+.m11 { display: block; background: #000; color: #f4f1e8; font-family: "Liberation Sans", Arial, sans-serif; }
+.m11 .seq { position: relative; height: 380px; overflow: hidden; }
+.m11 .seq > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+.m11 .seq > .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 10, 31, .85), rgba(7, 10, 31, .3) 50%, transparent 72%), linear-gradient(0deg, rgba(0, 0, 0, .65), transparent 35%); }
+.m11 .top { position: absolute; z-index: 3; inset: 0 0 auto; height: 50px; background: #000; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.m11 .top > img { width: 40px; height: auto; margin-right: auto; }
+.m11 .cp { position: absolute; z-index: 2; left: 16px; top: 76px; }
+.m11 .kick { display: flex; gap: 6px; align-items: center; font: 400 8px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.m11 .kick i { width: 7px; height: 7px; border-radius: 50%; background: #ff3f8e; }
+.m11 h4 { font-size: 78px; line-height: .82; font-weight: 900; }
+.m11 h4 span { display: block; }
+.m11 h4 .acc { color: #ffc21a; }
+.m11 .lede { margin-top: 10px; max-width: 250px; font-size: 10px; color: #e3e5f3; }
+.m11 .sub { position: absolute; z-index: 2; left: 50%; bottom: 66px; transform: translateX(-50%); white-space: nowrap; font-style: italic; font-weight: 600; font-size: 13px; color: #ffc21a; text-shadow: 0 2px 0 #000, 0 0 10px #000; }
+.m11 .credit { position: absolute; z-index: 3; right: 16px; top: 58px; font: 400 7px/1 ui-monospace, monospace; background: rgba(0, 0, 0, .55); padding: 2px 4px; border-radius: 3px; }
+.m11 .bot { position: absolute; z-index: 3; inset: auto 0 0; height: 50px; background: #000; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+.m11 .sc { display: grid; grid-template-columns: repeat(4, 76px); gap: 6px; }
+.m11 .sc span { position: relative; padding-bottom: 7px; font-size: 7.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #a5abcb; }
+.m11 .sc span b { font-size: 11px; margin-right: 4px; }
+.m11 .sc span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(244, 241, 232, .16); }
+.m11 .sc .done::after { background: #ffc21a; }
+.m11 .sc .on { color: #f4f1e8; }
+.m11 .sc .on::after { background: linear-gradient(90deg, #ffc21a 55%, rgba(244, 241, 232, .16) 55%); }
+.m11 .pz { border: 1px solid rgba(244, 241, 232, .28); border-radius: 99px; padding: 3px 7px; font: 400 6.5px/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+.m11 .tc { font: 400 8px/1 ui-monospace, monospace; color: #ff3f8e; }
+.m11 .nx { margin-left: auto; font-size: 8.5px; color: #a5abcb; }
+.m11 .nx b { color: #f4f1e8; font-size: 13px; }
+.m11 .route { height: 340px; padding: 14px 16px 0; background: radial-gradient(70% 50% at 50% 0, rgba(74, 118, 255, .14), transparent 70%), #070a1f; }
+.m11 .rh { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 10px; }
+.m11 .rh b { font-size: 38px; line-height: .82; font-weight: 900; letter-spacing: .02em; }
+.m11 .rh small { display: block; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ffc21a; margin-bottom: 5px; font-weight: 400; }
+.m11 .rh p { max-width: 190px; font-size: 8.5px; color: #a5abcb; text-align: right; }
+.m11 .rs { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 10px; align-items: start; }
+.m11 .map { position: relative; aspect-ratio: 1000 / 420; border-radius: 14px; border: 1px solid rgba(244, 241, 232, .14); overflow: hidden; background: radial-gradient(circle, rgba(244, 241, 232, .1) 1px, transparent 1.5px) 0 0 / 14px 14px, radial-gradient(40% 70% at 15% 50%, rgba(255, 63, 142, .1), transparent 70%), radial-gradient(40% 70% at 82% 45%, rgba(255, 194, 26, .09), transparent 70%), #0a0f2b; }
+.m11 .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m11 .map > .z { position: absolute; font-weight: 900; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: rgba(244, 241, 232, .12); }
+.m11 .st { position: absolute; transform: translate(-50%, -50%); width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #ffc21a; background: #070a1f; display: grid; place-items: center; font-size: 8.5px; font-weight: 900; }
+.m11 .st.on { background: #ffc21a; color: #160f00; box-shadow: 0 0 0 4px rgba(255, 194, 26, .25), 0 0 14px rgba(255, 194, 26, .6); }
+.m11 .st > em { position: absolute; top: 50%; left: calc(100% + 4px); transform: translateY(-50%); font-style: normal; white-space: nowrap; font-size: 8.5px; font-weight: 800; text-transform: uppercase; text-shadow: 0 1px 4px #070a1f; }
+.m11 .st.l > em { left: auto; right: calc(100% + 4px); }
+.m11 .st.t > em { left: 50%; top: auto; bottom: calc(100% + 2px); transform: translateX(-50%); }
+.m11 .st.b > em { left: 50%; top: calc(100% + 2px); transform: translateX(-50%); }
+.m11 .st.on > em { color: #ffc21a; }
+.m11 .card { border-radius: 14px; overflow: hidden; background: #0f1538; border: 1px solid rgba(244, 241, 232, .14); }
+.m11 .card > img { width: 100%; height: 84px; object-fit: cover; }
+.m11 .card > div { padding: 8px 10px 10px; }
+.m11 .card small { font: 400 6.5px/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #ff3f8e; }
+.m11 .card h6 { font-size: 26px; line-height: .86; font-weight: 900; margin: 3px 0; }
+.m11 .card p { font-size: 8px; color: #a5abcb; }
+.m11 .card .acts { display: flex; gap: 4px; margin: 6px 0; }
+.m11 .card u { font-size: 7.5px; font-weight: 700; color: #ffc21a; text-transform: uppercase; letter-spacing: .05em; }
+.m11 .legs { margin-top: 10px; border-top: 1px solid rgba(244, 241, 232, .14); }
+.m11 .lg { display: grid; grid-template-columns: 20px 54px 1fr 1fr auto; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(244, 241, 232, .12); font-size: 8.5px; }
+.m11 .lg.hl { background: linear-gradient(90deg, rgba(255, 194, 26, .14), transparent 70%); }
+.m11 .lg i { width: 16px; height: 16px; border-radius: 50%; border: 1.3px solid #ffc21a; color: #ffc21a; font-style: normal; font-weight: 900; font-size: 8px; display: grid; place-items: center; }
+.m11 .lg b { font-size: 15px; line-height: .9; }
+.m11 .lg em { font-style: normal; color: #a5abcb; }
+
+/* ================= 05 original (base) ================= */
+.m05 { display: block; padding: 16px; background: #070a1f; color: #f4f1e8; font-family: "Liberation Sans", Arial, sans-serif; }
+.m05 .hero { position: relative; overflow: hidden; margin: -16px -16px 0; height: 400px; }
+.m05 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.m05 .hero > img.dim { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.4) brightness(.34); }
+.m05 .hero > img.lit { -webkit-mask-image: radial-gradient(circle 150px at 64% 36%, #000 0 45%, transparent 100%); mask-image: radial-gradient(circle 150px at 64% 36%, #000 0 45%, transparent 100%); }
+.m05 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 10, 31, .6), transparent 25%, transparent 45%, rgba(7, 10, 31, .95)); }
+.m05 .nav { position: absolute; z-index: 3; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; gap: 16px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.m05 .nav > img { width: 46px; height: auto; }
+.m05 .nav > span:first-of-type { margin-left: auto; }
+.m05 .copy { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; }
+.m05 .kick { font: 400 8px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.m05 .kick i { width: 7px; height: 7px; border-radius: 50%; background: #ff3f8e; box-shadow: 0 0 0 4px rgba(255, 63, 142, .25); }
+.m05 h4 { font-size: 64px; line-height: .84; letter-spacing: -.01em; }
+.m05 h4 span { display: block; }
+.m05 h4 .acc { background: linear-gradient(90deg, #ffc21a, #ff3f8e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.m05 .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
+.m05 .next { border: 1px solid rgba(244, 241, 232, .2); background: rgba(7, 10, 31, .6); border-radius: 10px; padding: 7px 10px; font-size: 10px; }
+.m05 .next small { display: block; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .1em; color: #a5abcb; text-transform: uppercase; margin-bottom: 4px; }
+.m05 .next b { font-size: 22px; color: #ffc21a; margin-right: 6px; }
+.m05 .foot > img { width: 128px; height: auto; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .6)); }
+.m05 .tick { margin: 0 -16px; padding: 8px 16px; border-block: 1px solid rgba(244, 241, 232, .14); white-space: nowrap; overflow: hidden; font-size: 16px; }
+.m05 .tick i { font-style: normal; color: #ff3f8e; margin: 0 10px; }
+.m05 .ag { position: relative; padding-top: 14px; }
+.m05 .ag-h { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 8px; }
+.m05 .ag-h b { font-size: 46px; line-height: .8; }
+.m05 .seg { display: flex; gap: 3px; padding: 2px; border: 1px solid rgba(244, 241, 232, .2); border-radius: 99px; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.m05 .seg span { padding: 4px 7px; border-radius: 99px; }
+.m05 .seg .on { background: #f4f1e8; color: #070a1f; }
+.m05 .flt { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #ffc21a; border: 1px solid #ffc21a; border-radius: 99px; padding: 4px 7px; }
+.m05 .row { display: grid; grid-template-columns: 70px 1fr 1fr auto; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(244, 241, 232, .14); font-size: 10px; }
+.m05 .row .d, .m05 .row .c { font-size: 22px; line-height: .9; }
+.m05 .row.hot { background: linear-gradient(90deg, rgba(255, 194, 26, .1), transparent 70%); }
+.m05 .row.hot .c { color: #ffc21a; }
+.m05 .row em { font-style: normal; color: #a5abcb; }
+.m05 .peek { position: absolute; right: 120px; top: 38px; width: 130px; height: 92px; border-radius: 9px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
+.m05 .peek > img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 620px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about { grid-template-columns: 1fr; }
+  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage .m09 .hero { grid-template-columns: 1fr; }
+  .stage .m09 .rail, .stage .m09 .nav > .l, .stage .m09 .nav > .r { display: none; }
+  .stage .m09 h4 { font-size: 64px; }
+  .stage .m09 .rw { grid-template-columns: 46px 1fr auto; }
+  .stage .m09 .rw em { display: none; }
+  .stage .m09 .check { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px 10px; }
+  .stage .m09 .check h6 { font-size: 20px; line-height: .95; }
+  .stage .m10 .split { grid-template-columns: 1fr; height: auto; }
+  .stage .m10 .photo { height: 150px; order: -1; }
+  .stage .m10 .copy { padding-top: 12px; }
+  .stage .m10 .nav > span { display: none; }
+  .stage .m10 .db { grid-template-columns: 1fr; }
+  .stage .m10 .card { display: none; }
+  .stage .m11 h4 { font-size: 52px; }
+  .stage .m11 .rs { grid-template-columns: 1fr; }
+  .stage .m11 .card, .stage .m11 .top > span, .stage .m11 .tc, .stage .m11 .nx { display: none; }
+  .stage .m11 .sc { grid-template-columns: repeat(4, 54px); }
+  .stage .m05 .peek, .stage .m05 .row em { display: none; }
+  .stage .m05 .row { grid-template-columns: 64px 1fr auto; }
+  .stage .m05 h4 { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="cx" id="cx">
+  <div class="tabs" role="tablist" aria-label="Variações Holofote">
+    <button class="tab" type="button" role="tab" id="tab-09" aria-controls="mock-09" aria-selected="true"><b>09 Ribalta <span class="badge">preferida</span></b><small>Palco panorâmico, três focos</small></button>
+    <button class="tab" type="button" role="tab" id="tab-10" aria-controls="mock-10" aria-selected="false" tabindex="-1"><b>10 Bastidores</b><small>Ecrã dividido, calendário = pedido</small></button>
+    <button class="tab" type="button" role="tab" id="tab-11" aria-controls="mock-11" aria-selected="false" tabindex="-1"><b>11 Plano-Sequência</b><small>Letterbox, rota no Atlântico</small></button>
+    <button class="tab base" type="button" role="tab" id="tab-05" aria-controls="mock-05" aria-selected="false" tabindex="-1"><b>05 original</b><small>Base aprovada</small></button>
+  </div>
+
+  <div class="stage">
+    <!-- 09 Ribalta -->
+    <div class="mock m09" id="mock-09" role="tabpanel" aria-labelledby="tab-09" data-key="09">
+      <div class="hero">
+        <img class="dim" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="">
+        <img class="lit" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="Palco com feixes de luz sobre o público, cor revelada só dentro de três focos (foto ilustrativa)">
+        <span class="haze"></span>
+        <span class="truss"><i style="left:18%"></i><i style="left:50%"></i><i style="left:82%"></i></span>
+        <div class="nav"><span class="l"><span>Agenda</span><span>Ao vivo</span></span><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span class="r"><span>Música</span><span>Contratar</span></span><span class="pillx p-sun">Pedir data</span></div>
+        <div class="copy">
+          <p class="kick"><i></i>Ao vivo · temporada 2026/27</p>
+          <h4 class="cond"><span>Óculos</span><span>Escuros</span></h4>
+          <p class="lede">Concertos em sala, festivais e festas privadas. Quando as luzes acendem, a banda está no palco.</p>
+          <p class="ctas"><span class="pillx p-sun">Ver as datas</span><span class="pillx p-line">Pedir uma data</span></p>
+        </div>
+        <div class="rail">
+          <small>Próximas datas</small>
+          <div class="rg"><b class="cond">14</b><strong class="cond">Lisboa</strong><span>Cais do Som · Bilhetes</span></div>
+          <div class="rg"><b class="cond">22</b><strong class="cond">Porto</strong><span>Jardim do Rio · Livre</span></div>
+          <div class="rg"><b class="cond">05</b><strong class="cond">Madrid</strong><span>Sala Trópico · Últimos</span></div>
+          <em>Agenda completa →</em>
+        </div>
+        <span class="stop">Parar luzes</span>
+        <span class="ill">Foto ilustrativa · PinkBeachPlanet · CC BY-SA 4.0</span>
+      </div>
+      <div class="board">
+        <h5 class="cond">Agenda</h5>
+        <p class="ctl"><span class="on">Lista</span><span>Mês</span><span class="f">Todos</span><span>Salas</span><span>Festivais</span><span>Rua</span></p>
+        <p class="mo">novembro 2026</p>
+        <div class="rw hot"><img src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt=""><span class="d cond">14<small>nov · sáb · 22:30</small></span><span class="c cond">Lisboa</span><em>Cais do Som · Sala · demo</em><span class="pillx p-sun">Bilhetes</span></div>
+        <div class="rw"><span class="d cond">22<small>nov · dom · 17:00</small></span><span class="c cond">Porto</span><em>Jardim do Rio · Rua · demo</em><span class="pillx p-line">+ Cal</span></div>
+        <p class="mo">dezembro 2026</p>
+        <div class="rw"><span class="d cond">05<small>dez · sáb · 23:00</small></span><span class="c cond">Madrid</span><em>Sala Trópico · Sala · demo</em><span class="pillx p-sun">Bilhetes</span></div>
+      </div>
+      <div class="check">
+        <h6 class="cond">Tem uma data<br>em mente?</h6>
+        <div class="ck"><span class="in">28/11/2026</span><span class="pillx p-sun">Pedir 28 nov</span></div>
+        <p class="ck-out">Pré-reservado: pode pedir e ficar em lista de espera.</p>
+      </div>
+    </div>
+
+    <!-- 10 Bastidores -->
+    <div class="mock m10" id="mock-10" role="tabpanel" aria-labelledby="tab-10" data-key="10" hidden>
+      <div class="nav"><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span>Agenda</span><span>Em palco</span><span>Ao vivo</span><span>Música</span><span class="pillx p-sun">Reservar data</span></div>
+      <div class="split">
+        <div class="copy">
+          <p class="kick"><i></i>Agenda aberta · 2026/27</p>
+          <h4 class="cond"><span>A data</span><span class="acc">é sua.</span></h4>
+          <p class="lede">Veja onde a banda vai estar e escolha um dia livre para a sua festa.</p>
+          <p class="sat-l">Sábados livres (demo)</p>
+          <p class="sats"><span class="on"><b class="cond">7 nov</b><small>livre</small></span><span><b class="cond">21 nov</b><small>livre</small></span><span class="pre"><b class="cond">28 nov</b><small>pré-reserva</small></span><span class="pre"><b class="cond">12 dez</b><small>pré-reserva</small></span></p>
+        </div>
+        <div class="photo">
+          <img class="main" src="/var/www/node/oculosescuro/designs/assets/photos/band-stage-violet-1000.webp" alt="Banda vista do fundo do palco sob luz violeta (foto ilustrativa)">
+          <span class="shade"></span>
+          <span class="slit"></span>
+          <img class="inset" src="/var/www/node/oculosescuro/designs/assets/photos/bongo-hands-1000.webp" alt="">
+          <span class="ill">Foto ilustrativa · Shixart1985 · CC BY 2.0</span>
+        </div>
+      </div>
+      <div class="db">
+        <div>
+          <p class="dh"><b class="cond">Agenda</b><small>Concertos com foto · toque num dia livre para o pedir</small></p>
+          <p class="mh"><b class="cond">Novembro 2026</b><i>←</i><i>→</i></p>
+          <p class="lg"><span><i style="background:#ffc21a"></i>Concerto</span><span><i style="border:1px solid #5be3a0"></i>Livre</span><span><i style="background:repeating-linear-gradient(135deg,#ffc21a 0 2px,transparent 2px 4px)"></i>Pré-reservado</span><span><i style="background:rgba(74,118,255,.35)"></i>Sex e sáb</span></p>
+          <div class="g">
+            <span class="w">seg</span><span class="w">ter</span><span class="w">qua</span><span class="w">qui</span><span class="w">sex</span><span class="w">sáb</span><span class="w">dom</span>
+            <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="c">1</span>
+            <span class="c">2</span><span class="c">3</span><span class="c">4</span><span class="c">5</span><span class="c we">6</span><span class="c pick">7</span><span class="c">8</span>
+            <span class="c">9</span><span class="c">10</span><span class="c">11</span><span class="c">12</span><span class="c we">13</span><span class="c gig" data-city="Lisboa" style="background-image:linear-gradient(0deg,rgba(7,10,31,.85),rgba(7,10,31,.3)),url(/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp)">14</span><span class="c">15</span>
+            <span class="c">16</span><span class="c">17</span><span class="c">18</span><span class="c">19</span><span class="c we">20</span><span class="c we">21</span><span class="c gig" data-city="Porto" style="background-image:linear-gradient(0deg,rgba(7,10,31,.85),rgba(7,10,31,.3)),url(/var/www/node/oculosescuro/designs/assets/photos/hands-daylight-1000.webp)">22</span>
+            <span class="c">23</span><span class="c">24</span><span class="c">25</span><span class="c">26</span><span class="c we">27</span><span class="c pre">28</span><span class="c">29</span>
+            <span class="c">30</span>
+          </div>
+        </div>
+        <div class="card">
+          <small>Pedido de data</small>
+          <h6 class="cond">Reserve o seu dia</h6>
+          <div class="pk"><span class="pk-c"><small>sáb · nov</small><b class="cond">07</b></span><p><b>sábado, 7 de novembro de 2026</b><br><span>Livre (demo)</span></p></div>
+          <p class="stp"><span class="on">1 · Evento</span><span>2 · Local</span><span>3 · Contacto</span></p>
+          <p class="chp"><span class="on">Festival</span><span>Sala ou clube</span><span>Casamento</span><span>Empresa</span><span>Festa popular</span></p>
+          <p class="fl">Data<span>07/11/2026</span><em>Livre (demo): sábado, 7 de novembro de 2026.</em></p>
+          <p class="fl">Público previsto<span>150–500</span></p>
+          <span class="pillx p-sun">Continuar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 Plano-Sequência -->
+    <div class="mock m11" id="mock-11" role="tabpanel" aria-labelledby="tab-11" data-key="11" hidden>
+      <div class="seq">
+        <img src="/var/www/node/oculosescuro/designs/assets/photos/guitarist-blue-1000.webp" alt="Guitarrista sob luz azul, segundo plano da sequência de abertura (foto ilustrativa)">
+        <span class="shade"></span>
+        <div class="top"><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span>Rota</span><span>Sessão</span><span>Música</span><span>Contratar</span><span class="pillx p-sun">Pedir data</span></div>
+        <span class="credit">Foto ilustrativa · Shixart1985, CC BY 2.0</span>
+        <div class="cp">
+          <p class="kick"><i></i>Ao vivo · temporada 2026/27</p>
+          <h4 class="cond"><span>Uma noite.</span><span class="acc">Sem cortes.</span></h4>
+          <p class="lede">Do primeiro acorde ao último tema: concertos em sala, festivais e festas privadas.</p>
+        </div>
+        <p class="sub">Depois, a banda entra.</p>
+        <div class="bot">
+          <p class="sc"><span class="done"><b>1</b>Luzes</span><span class="on"><b>2</b>Banda</span><span><b>3</b>Congas</span><span><b>4</b>Plateia</span></p>
+          <span class="pz">Pausar</span>
+          <span class="tc">00:00:09:14</span>
+          <span class="nx">Próximo <b class="cond">14 nov · Lisboa</b> →</span>
+        </div>
+      </div>
+      <div class="route">
+        <div class="rh"><b class="cond"><small>Temporada 2026/27 · datas demo</small>Rota da temporada</b><p>Mapa esquemático: mostra a ordem das datas, não as distâncias.</p></div>
+        <div class="rs">
+          <div class="map">
+            <svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path d="M730 218 Q745 53 760 92 Q830 44 900 168 Q515 -64 130 244 Q455 -46 780 151 Q475 -40 170 143 Q160 97 150 296 Q470 104 790 300" fill="none" stroke="#ffc21a" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="z" style="left:4%;bottom:7%">Brasil</span><span class="z" style="left:36%;top:48%">Atlântico</span><span class="z" style="right:3%;bottom:5%">Ibéria</span>
+            <span class="st l" style="left:73%;top:51.9%">1<em>Lisboa</em></span>
+            <span class="st l" style="left:76%;top:21.9%">2<em>Porto</em></span>
+            <span class="st t on" style="left:90%;top:40%">3<em>Madrid</em></span>
+            <span class="st" style="left:13%;top:58.1%">4<em>Salvador</em></span>
+            <span class="st l" style="left:78%;top:36%">5<em>Coimbra</em></span>
+            <span class="st" style="left:17%;top:34%">6<em>Recife</em></span>
+            <span class="st b" style="left:15%;top:70.5%">7<em>Salvador</em></span>
+            <span class="st" style="left:79%;top:71.4%">8<em>Faro</em></span>
+          </div>
+          <div class="card">
+            <img src="/var/www/node/oculosescuro/designs/assets/photos/band-stage-violet-1000.webp" alt="">
+            <div><small>Paragem 3 de 8 · Sala</small><h6 class="cond">Madrid</h6><p>sáb, 5 de dezembro · 23:00 · Sala Trópico (demo)</p><p class="acts"><span class="pillx p-line" style="border-color:#ff3f8e;color:#ff3f8e">Últimos</span><span class="pillx p-sun">Bilhetes</span></p><u>Pedir uma data perto de Madrid →</u></div>
+          </div>
+        </div>
+        <div class="legs">
+          <div class="lg"><i>1</i><b class="cond">14 nov</b><b class="cond">Lisboa</b><em>Cais do Som · Sala</em><span class="pillx p-sun">Bilhetes</span></div>
+          <div class="lg"><i>2</i><b class="cond">22 nov</b><b class="cond">Porto</b><em>Jardim do Rio · Rua</em><span class="pillx p-line">+ Cal</span></div>
+          <div class="lg hl"><i>3</i><b class="cond">05 dez</b><b class="cond">Madrid</b><em>Sala Trópico · Sala</em><span class="pillx p-sun">Bilhetes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 original (base) -->
+    <div class="mock m05" id="mock-05" role="tabpanel" aria-labelledby="tab-05" data-key="05" hidden>
+      <div class="hero">
+        <img class="dim" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="">
+        <img class="lit" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="Palco com luzes amarelas e violeta sobre o público (foto ilustrativa)">
+        <div class="nav"><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span>Agenda</span><span>Ao vivo</span><span>Música</span><span>Contratar</span><span class="pillx p-sun">Pedir data</span></div>
+        <div class="copy">
+          <p class="kick"><i></i>Ao vivo · temporada 2026/27</p>
+          <h4 class="cond"><span>A festa</span><span>vê-se melhor</span><span class="acc">de óculos escuros.</span></h4>
+          <div class="foot"><p class="next"><small>Próximo concerto</small><b class="cond">14 nov</b>Lisboa · Cais do Som →</p><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt=""></div>
+        </div>
+        <span class="ill">Foto ilustrativa · PinkBeachPlanet · CC BY-SA 4.0</span>
+      </div>
+      <p class="tick cond">14 nov Lisboa<i>✦</i>22 nov Porto<i>✦</i>05 dez Madrid<i>✦</i>31 dez Salvador<i>✦</i>16 jan Coimbra<i>✦</i>06 fev Recife</p>
+      <div class="ag">
+        <div class="ag-h"><b class="cond">Agenda</b><span class="seg"><span class="on">Lista</span><span>Mês</span></span><span class="flt">Todos</span></div>
+        <div class="row"><span class="d cond">14 nov</span><span class="c cond">Lisboa</span><em>Cais do Som · Sala</em><span class="pillx p-sun">Bilhetes</span></div>
+        <div class="row hot"><span class="d cond">22 nov</span><span class="c cond">Porto</span><em>Jardim do Rio · Rua</em><span class="pillx p-line">Entrada livre</span></div>
+        <div class="row"><span class="d cond">05 dez</span><span class="c cond">Madrid</span><em>Sala Trópico · Sala</em><span class="pillx p-sun">Bilhetes</span></div>
+        <div class="row"><span class="d cond">31 dez</span><span class="c cond">Salvador</span><em>Réveillon no Farol · Festival</em><span class="pillx p-sun">Bilhetes</span></div>
+        <div class="peek"><img src="/var/www/node/oculosescuro/designs/assets/photos/hands-daylight-1000.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about" aria-live="polite">
+    <h3 data-a="name">09 · Ribalta (preferida)</h3>
+    <p data-a="idea"></p>
+    <p data-a="diff"></p>
+    <p data-a="feat"></p>
+    <p data-a="motion"></p>
+    <div><p><b>Cores</b></p><div class="chips" data-a="chips"></div></div>
+  </div>
+
+  <div class="thumbs" aria-label="Miniaturas">
+    <button class="th" type="button" data-go="09" aria-current="true"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp)">09</span></span><span class="lbl">09 Ribalta<small>focos · nome ao centro</small></span></button>
+    <button class="th" type="button" data-go="10"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/band-stage-violet-1000.webp)">10</span></span><span class="lbl">10 Bastidores<small>assimétrico · calendário</small></span></button>
+    <button class="th" type="button" data-go="11"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/guitarist-blue-1000.webp)">11</span></span><span class="lbl">11 Plano-Sequência<small>letterbox · rota</small></span></button>
+    <button class="th" type="button" data-go="05"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp)">05</span></span><span class="lbl">05 original<small>base aprovada</small></span></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('cx');
+  var fam = ['#070a1f', '#f4f1e8', '#ffc21a', '#ff3f8e', '#4a76ff'];
+  var info = {
+    '09': { name: '09 · Ribalta (preferida)', idea: 'palco panorâmico e simétrico. Três focos descem da teia de luzes, varrem a foto e só dentro deles se vê a cor real; o nome da banda acende ao centro, letra a letra. Coluna lateral com as 3 próximas datas.', diff: 'o 05 tem um foco circular e o título à esquerda; aqui a composição é centrada, o nome substitui a frase e as datas sobem para o herói.', feat: 'agenda agrupada por mês, com a foto do concerto a entrar na linha (e vista mensal); verificador de data que diz livre / pré-reservado / ocupado e abre o pedido em modal já com o dia.', motion: 'luzes que acendem com tremeluzir, focos em varrimento (@property), feixe central que segue o rato, botão "Parar luzes", luz ambiente atrás do vídeo.', chips: fam },
+    '10': { name: '10 · Bastidores', idea: 'ecrã assimétrico, como quem vê o palco da coxia: o texto na sombra à esquerda e a fotografia da banda à direita, que abre como a fresta de uma porta de palco. Título "A data é sua."', diff: 'o 05 é foto a toda a largura com lista de datas; aqui o calendário mensal é a peça principal e o pedido deixa de ser modal.', feat: 'cada dia livre do mês é um botão que preenche o pedido ao lado (cartão fixo); concertos com foto na célula; sexta e sábado marcados; sábados livres no herói levam ao mês certo.', motion: 'fresta de luz que abre a foto, título que entra da coxia, células do mês em cascata, cartão do pedido que pisca ao escolher um dia.', chips: ['#070a1f', '#0f1538', '#f4f1e8', '#ffc21a', '#5be3a0'] },
+    '11': { name: '11 · Plano-Sequência', idea: 'a página como um filme de concerto sem cortes: abertura em letterbox com 4 fotografias, legendas amarelas e timecode; "Uma noite. Sem cortes."', diff: 'o 05 tem uma imagem fixa; aqui o herói é uma sequência com controlos. A agenda torna-se uma rota sobre o Atlântico e o rodapé são os créditos finais (incluindo os das fotos).', feat: 'rota com 8 paragens numeradas pela ordem real das datas, cartão da paragem com "Pedir uma data perto de…" que preenche a cidade do pedido na página; lista e mês partilhados, o filtro esbate paragens; sessão com 3 câmaras.', motion: 'barras de letterbox que fecham, título revelado em "wipe", Ken Burns por plano com barra de progresso e pausa, rota desenhada ao entrar no ecrã, foto final em íris.', chips: ['#000000', '#070a1f', '#f4f1e8', '#ffc21a', '#ff3f8e'] },
+    '05': { name: '05 · Holofote original (base)', idea: 'fotografia de palco a toda a largura, escurecida em azul; um foco circular percorre o herói e segue o rato, revelando a cor. Frase "A festa vê-se melhor de óculos escuros."', diff: 'é a referência aprovada: as três variações mantêm cores, tipo e fotografia, e mudam composição, agenda e pedido.', feat: 'lista de datas com foto que segue o cursor, vista mensal, letreiro de datas, pedido em modal de 3 passos.', motion: 'foco de luz, título que sobe e enche de amarelo/rosa, parallax no capítulo fotográfico.', chips: fam }
+  };
+  var tabs = root.querySelectorAll('[role="tab"]'), mocks = root.querySelectorAll('.stage > .mock'), ths = root.querySelectorAll('.th');
+  function show(k, focus) {
+    tabs.forEach(function (t) { var on = t.id === 'tab-' + k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    mocks.forEach(function (m) { m.hidden = m.getAttribute('data-key') !== k; });
+    ths.forEach(function (b) { if (b.getAttribute('data-go') === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var i = info[k];
+    root.querySelector('[data-a="name"]').textContent = i.name;
+    root.querySelector('[data-a="idea"]').innerHTML = '<b>Ideia:</b> ' + i.idea;
+    root.querySelector('[data-a="diff"]').innerHTML = '<b>Diferença do 05:</b> ' + i.diff;
+    root.querySelector('[data-a="feat"]').innerHTML = '<b>Agenda e pedido:</b> ' + i.feat;
+    root.querySelector('[data-a="motion"]').innerHTML = '<b>Movimento:</b> ' + i.motion;
+    root.querySelector('[data-a="chips"]').innerHTML = i.chips.map(function (c) { return '<i style="background:' + c + '" title="' + c + '"></i>'; }).join('');
+  }
+  tabs.forEach(function (t, n) {
+    t.addEventListener('click', function () { show(t.id.slice(4)); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(n + d + tabs.length) % tabs.length].id.slice(4), true); }
+    });
+  });
+  ths.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-go')); }); });
+
+  /* Miniaturas: cópias reais das maquetas, reduzidas. O clone guarda as suas classes, logo o seu display. */
+  ths.forEach(function (b) {
+    var k = b.getAttribute('data-go'), src = root.querySelector('.stage > .mock[data-key="' + k + '"]');
+    var box = b.querySelector('.th-box'), wrap = document.createElement('span');
+    wrap.className = 'th-scale'; wrap.setAttribute('aria-hidden', 'true');
+    var c = src.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('role'); c.removeAttribute('aria-labelledby'); c.hidden = false;
+    c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    c.querySelectorAll('img').forEach(function (im) { im.alt = ''; });
+    wrap.appendChild(c); box.innerHTML = ''; box.appendChild(wrap);
+  });
+  function scale() {
+    ths.forEach(function (b) { var box = b.querySelector('.th-box'), w = box.clientWidth, s = b.querySelector('.th-scale'); if (s && w) s.style.transform = 'scale(' + (w / 728) + ')'; });
+  }
+  show('09'); scale(); window.addEventListener('resize', scale);
+})();
+</script>
+</body>
+</html>

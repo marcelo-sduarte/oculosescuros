@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · ronda 2 · comparação dos conceitos 05–08</title>
+<style>
+:root { color-scheme: light dark; --foreground: CanvasText; --muted: color-mix(in srgb, CanvasText 65%, transparent); --card: color-mix(in srgb, CanvasText 4%, transparent); --border: color-mix(in srgb, CanvasText 18%, transparent); --radius: 12px; --font-sans: ui-sans-serif, system-ui, sans-serif; }
+html, body { background: transparent; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+.cx { --r: var(--radius, 12px); background: transparent; color: var(--foreground, #16161d); font: 400 14px/1.5 var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); }
+.cx img { display: block; max-width: 100%; }
+.cx button { font: inherit; color: inherit; cursor: pointer; }
+.cx :focus-visible { outline: 2px solid #4a76ff; outline-offset: 2px; }
+
+/* Separadores */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.tab { text-align: left; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--border, rgba(127, 127, 127, .28)); background: var(--card, transparent); display: flex; flex-direction: column; gap: 1px; transition: border-color .2s; }
+.tab b { font-size: 13px; }
+.tab small { font-size: 11px; color: var(--muted, #6b6b78); line-height: 1.3; }
+.tab[aria-selected="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.tab .rec { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 99px; background: #ffc21a; color: #160f00; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+
+/* Moldura grande */
+.stage { position: relative; }
+.mock { position: relative; height: 640px; padding: 16px; border-radius: var(--r); overflow: hidden; }
+.mock[hidden] { display: none; }
+.mock * { margin: 0; }
+.ph { position: relative; overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ill { position: absolute; z-index: 5; right: 6px; bottom: 5px; font: 400 8px/1 ui-monospace, monospace; padding: 2px 4px; border-radius: 3px; background: rgba(0, 0, 0, .55); color: #fff; }
+
+/* Legenda */
+.about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 18px; margin: 12px 0 14px; }
+.about h3 { margin: 0; font-size: 17px; grid-column: 1 / -1; }
+.about p { margin: 0; color: var(--muted, #6b6b78); font-size: 12.5px; }
+.about p b { color: var(--foreground, #16161d); font-weight: 600; }
+.chips { display: flex; gap: 4px; margin-top: 4px; }
+.chips i { width: 22px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .3); }
+
+/* Miniaturas */
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.th { padding: 0; border: 0; background: none; text-align: left; }
+.th-box { display: block; position: relative; aspect-ratio: 728 / 640; border-radius: calc(var(--r) * .7); overflow: hidden; box-shadow: 0 0 0 1px var(--border, rgba(127, 127, 127, .28)); transition: box-shadow .2s, transform .2s; }
+.th:hover .th-box { transform: translateY(-2px); }
+.th[aria-current="true"] .th-box { box-shadow: 0 0 0 2px currentColor; }
+.th-scale { position: absolute; left: 0; top: 0; width: 728px; transform-origin: 0 0; pointer-events: none; }
+.th-scale .mock { display: block !important; }
+.th-scale .mock.m07 { display: grid !important; }
+.th-fallback { position: absolute; inset: 0; display: grid; align-content: end; padding: 8px; color: #fff; font-weight: 700; font-size: 12px; background-size: cover; background-position: center; }
+.th span.lbl { display: block; margin-top: 5px; font-size: 12px; font-weight: 600; }
+.th span.lbl small { display: block; font-weight: 400; color: var(--muted, #6b6b78); font-size: 11px; }
+
+/* ---------- 05 Holofote ---------- */
+.m05 { background: #070a1f; color: #f4f1e8; font-family: "Liberation Sans", Arial, sans-serif; }
+.m05 .cond { font-family: "Liberation Sans Narrow", "Nimbus Sans Narrow", "Arial Narrow", "DejaVu Sans Condensed", sans-serif; font-weight: 700; text-transform: uppercase; font-stretch: condensed; }
+.m05 .hero { margin: -16px -16px 0; height: 372px; }
+.m05 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.m05 .dim { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.4) brightness(.34); }
+.m05 .lit { -webkit-mask: radial-gradient(circle 150px at 64% 36%, #000 0 45%, transparent 100%); mask: radial-gradient(circle 150px at 64% 36%, #000 0 45%, transparent 100%); }
+.m05 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 10, 31, .6), transparent 25%, transparent 45%, rgba(7, 10, 31, .95)); }
+.m05 .nav { position: absolute; z-index: 3; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; gap: 16px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.m05 .nav img { width: 46px; height: auto; }
+.m05 .nav span:first-of-type { margin-left: auto; }
+.m05 .pill { background: #ffc21a; color: #160f00; padding: 6px 9px; border-radius: 99px; letter-spacing: .06em; }
+.m05 .copy { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; }
+.m05 .kick { font: 400 8px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.m05 .kick i { width: 7px; height: 7px; border-radius: 50%; background: #ff3f8e; box-shadow: 0 0 0 4px rgba(255, 63, 142, .25); }
+.m05 h4 { font-size: 64px; line-height: .84; letter-spacing: -.01em; }
+.m05 h4 span { display: block; }
+.m05 h4 .acc { background: linear-gradient(90deg, #ffc21a, #ff3f8e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.m05 .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; }
+.m05 .next { border: 1px solid rgba(244, 241, 232, .2); background: rgba(7, 10, 31, .6); border-radius: 10px; padding: 7px 10px; font-size: 10px; }
+.m05 .next small { display: block; font: 400 7px/1 ui-monospace, monospace; letter-spacing: .1em; color: #a5abcb; text-transform: uppercase; margin-bottom: 4px; }
+.m05 .next b { font-size: 22px; color: #ffc21a; margin-right: 6px; }
+.m05 .foot img { width: 128px; height: auto; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .6)); }
+.m05 .tick { margin: 0 -16px; padding: 8px 16px; border-block: 1px solid rgba(244, 241, 232, .14); white-space: nowrap; overflow: hidden; font-size: 16px; }
+.m05 .tick i { font-style: normal; color: #ff3f8e; margin: 0 10px; }
+.m05 .ag { position: relative; padding-top: 14px; }
+.m05 .ag-h { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 8px; }
+.m05 .ag-h b { font-size: 46px; line-height: .8; }
+.m05 .seg { display: flex; gap: 3px; padding: 2px; border: 1px solid rgba(244, 241, 232, .2); border-radius: 99px; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.m05 .seg span { padding: 4px 7px; border-radius: 99px; }
+.m05 .seg .on { background: #f4f1e8; color: #070a1f; }
+.m05 .flt { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #ffc21a; border: 1px solid #ffc21a; border-radius: 99px; padding: 4px 7px; }
+.m05 .row { display: grid; grid-template-columns: 70px 1fr 1fr auto; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(244, 241, 232, .14); font-size: 10px; }
+.m05 .row .d { font-size: 22px; line-height: .9; }
+.m05 .row .c { font-size: 22px; line-height: .9; }
+.m05 .row.hot { background: linear-gradient(90deg, rgba(255, 194, 26, .1), transparent 70%); }
+.m05 .row.hot .c { color: #ffc21a; }
+.m05 .row em { font-style: normal; color: #a5abcb; }
+.m05 .tk { background: #ffc21a; color: #160f00; font-weight: 700; padding: 5px 8px; border-radius: 99px; font-size: 8px; text-transform: uppercase; letter-spacing: .06em; }
+.m05 .peek { position: absolute; right: 120px; top: 38px; width: 130px; height: 92px; border-radius: 9px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
+
+/* ---------- 06 Lambe-Lambe ---------- */
+.m06 { background: #ffd23f; color: #14206e; font-family: "Liberation Sans", Arial, sans-serif; }
+.m06 .strip { margin: -16px -16px 0; padding: 7px 16px; display: flex; gap: 14px; align-items: center; background: #14206e; color: #ffd23f; font: 700 8px/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+.m06 .strip b { font: 900 11px/1 "Liberation Sans", Arial, sans-serif; letter-spacing: .02em; }
+.m06 .strip span:nth-of-type(1) { margin-left: auto; }
+.m06 .big { font-weight: 900; text-transform: uppercase; line-height: .78; white-space: nowrap; }
+.m06 .b1 { font-size: 104px; letter-spacing: -.02em; transform: scaleX(1.18); transform-origin: left; margin-top: 10px; }
+.m06 .b2 { font-size: 104px; transform: scaleX(.86); transform-origin: right; text-align: right; position: relative; z-index: 3; mix-blend-mode: multiply; margin-top: -12px; }
+.m06 .col { position: relative; height: 196px; margin-top: -10px; }
+.m06 .duo { position: absolute; overflow: hidden; isolation: isolate; box-shadow: 0 10px 18px rgba(20, 32, 110, .3); }
+.m06 .duo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+.m06 .duo::after { content: ""; position: absolute; inset: 0; background: var(--sh); mix-blend-mode: lighten; }
+.m06 .duo::before { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(rgba(20, 32, 110, .3) 1px, transparent 1.4px) 0 0 / 4px 4px; }
+.m06 .q1 { left: 16%; top: 0; width: 54%; height: 100%; transform: rotate(-2deg); background: #ff5c9a; --sh: #14206e; }
+.m06 .q2 { left: 0; top: 40%; width: 23%; height: 72%; transform: rotate(3.5deg); background: #ffd23f; --sh: #14206e; z-index: 2; }
+.m06 .q3 { right: 0; top: 2%; width: 27%; height: 80%; transform: rotate(4deg); background: #ff7a2e; --sh: #083d21; }
+.m06 .stk { position: absolute; z-index: 4; right: 22%; top: -26px; width: 124px; transform: rotate(-8deg); filter: drop-shadow(0 8px 12px rgba(20, 32, 110, .35)); }
+.m06 .rib { margin: 8px -24px 0; padding: 6px 0; background: #ff2e7e; color: #fff8e7; transform: rotate(-2deg); font: 900 15px/1 "Liberation Sans", Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; }
+.m06 .rib.ink { background: #14206e; color: #ffd23f; transform: rotate(1.6deg); margin-top: -2px; font-size: 12px; }
+.m06 .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; align-items: start; }
+.m06 .po { background: #fff8e7; padding: 5px 5px 7px; box-shadow: 0 8px 14px rgba(20, 32, 110, .2); transform: rotate(-1.4deg); }
+.m06 .po:nth-child(2) { transform: rotate(1.2deg); } .m06 .po:nth-child(3) { transform: rotate(-.4deg); } .m06 .po:nth-child(4) { transform: rotate(2deg); }
+.m06 .po .duo { position: relative; height: 62px; box-shadow: none; }
+.m06 .po .dd { display: flex; align-items: flex-end; gap: 4px; margin-top: 4px; }
+.m06 .po .dd b { font: 900 34px/.8 "Liberation Sans Narrow", "Nimbus Sans Narrow", sans-serif; color: #c80f57; }
+.m06 .po .dd span { font-weight: 900; font-size: 13px; text-transform: uppercase; transform: scaleX(1.3); transform-origin: left; }
+.m06 .po p { font-weight: 900; font-size: 13px; text-transform: uppercase; transform: scaleX(1.2); transform-origin: left; }
+.m06 .po small { font-size: 8px; }
+.m06 .stamp { position: absolute; left: 14%; top: 20px; transform: rotate(-14deg); border: 2px solid #ff2e7e; color: #ff2e7e; background: rgba(255, 248, 231, .85); font: 900 10px/1 sans-serif; padding: 2px 5px; text-transform: uppercase; }
+
+/* ---------- 07 Lente Azul ---------- */
+.m07 { background: #eef2fb; color: #071a5e; display: grid; grid-template-columns: 200px 1fr; gap: 0; padding: 0; font-family: "Liberation Sans", Arial, sans-serif; }
+.m07 .side { background: #071a5e; color: #eef2fb; padding: 16px; display: flex; flex-direction: column; gap: 14px; background-image: radial-gradient(120% 50% at 0 0, rgba(42, 85, 255, .5), transparent 60%); }
+.m07 .side > img { width: 150px; }
+.m07 .nv { display: grid; gap: 3px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; color: rgba(238, 242, 251, .55); }
+.m07 .nv span::before { content: ""; display: inline-block; width: 9px; height: 2px; background: currentColor; margin-right: 7px; vertical-align: middle; }
+.m07 .nv .on { color: #fff; }
+.m07 .nv .on::before { width: 22px; background: #ff4f1f; }
+.m07 .nx { margin-top: auto; border-top: 1px solid rgba(238, 242, 251, .2); padding-top: 10px; font-size: 10px; }
+.m07 .nx small { font: 400 7px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.m07 .nx b { display: block; font-size: 15px; text-transform: uppercase; margin: 4px 0 2px; }
+.m07 .nx b span { font-size: 34px; letter-spacing: -.03em; }
+.m07 .cta { align-self: flex-start; background: #ff4f1f; color: #200700; padding: 7px 12px; border-radius: 99px; font-weight: 700; font-size: 10px; }
+.m07 .tg { font-size: 8.5px; border: 1px solid rgba(238, 242, 251, .3); border-radius: 99px; padding: 4px 7px; display: flex; align-items: center; gap: 5px; }
+.m07 .tg i { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #5d84ff, #1238c9); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.m07 .flow { padding: 16px 18px; min-width: 0; }
+.m07 .lens { height: 268px; border-radius: 18px; isolation: isolate; }
+.m07 .lens::after { content: ""; position: absolute; inset: 0; background: linear-gradient(170deg, #4a74ff, #1238c9 55%, #061b6a); mix-blend-mode: color; clip-path: inset(0 0 48% 0); }
+.m07 .lens::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(18, 56, 201, .1), rgba(7, 26, 94, .55)); mix-blend-mode: multiply; clip-path: inset(0 0 48% 0); }
+.m07 .edge { position: absolute; z-index: 2; left: 0; right: 0; top: 52%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent); }
+.m07 h4 { font-size: 44px; line-height: .9; letter-spacing: -.045em; font-weight: 800; margin: 14px 0 12px; }
+.m07 h4 span { display: block; color: #1238c9; }
+.m07 .cal { background: #fff; border-radius: 14px; padding: 10px 10px 6px; box-shadow: 0 14px 30px -20px rgba(7, 26, 94, .5); }
+.m07 .cal-h { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+.m07 .cal-h small { font: 400 8px/1 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4b5a8f; }
+.m07 .g { display: grid; grid-template-columns: repeat(7, 1fr); }
+.m07 .g span { height: 25px; border-top: 1px solid rgba(7, 26, 94, .1); font: 400 8px/1 ui-monospace, monospace; color: #4b5a8f; padding: 3px; }
+.m07 .g b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #1238c9; color: #fff; font-weight: 500; }
+.m07 .g .sel b { background: #ff4f1f; color: #200700; }
+.m07 .g .hold { background: repeating-linear-gradient(135deg, rgba(7, 26, 94, .07) 0 4px, transparent 4px 8px); }
+
+/* ---------- 08 Temporada ---------- */
+.m08 { background: #22103a; color: #ffe2cf; font-family: "Liberation Sans", Arial, sans-serif; }
+.m08 .serif { font-family: "Bodoni 72", Didot, "Noto Serif", "Liberation Serif", Georgia, serif; font-style: italic; font-weight: 400; }
+.m08 .top { display: flex; align-items: center; gap: 16px; font-size: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 226, 207, .16); }
+.m08 .top img { width: 42px; }
+.m08 .top span:first-of-type { margin-left: auto; }
+.m08 .top .pl { margin-left: auto; border: 1.5px solid #ffb21a; color: #ffb21a; padding: 5px 9px; border-radius: 99px; font-weight: 700; }
+.m08 .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-top: 14px; align-items: center; }
+.m08 .eb { font: 400 8px/1 ui-monospace, monospace; color: #ffb21a; letter-spacing: .1em; text-transform: uppercase; display: flex; gap: 5px; align-items: center; margin-bottom: 8px; }
+.m08 .eb i { width: 6px; height: 6px; border-radius: 50%; background: #ff4f8b; }
+.m08 h4 { font-size: 50px; line-height: .86; font-weight: 700; letter-spacing: -.045em; text-transform: uppercase; }
+.m08 h4 .serif { display: block; text-transform: none; color: #ff4f8b; font-size: 40px; letter-spacing: -.01em; margin-top: 2px; }
+.m08 ol { list-style: none; padding: 0; margin-top: 12px; border-top: 1px solid rgba(255, 226, 207, .16); }
+.m08 li { display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255, 226, 207, .16); font-size: 11px; font-weight: 700; }
+.m08 li small { display: block; font-weight: 400; color: #cdb8dc; font-size: 8.5px; }
+.m08 li .dt { font: 400 10px/1 ui-monospace, monospace; color: #ffb21a; }
+.m08 li .go { border: 1px solid rgba(255, 226, 207, .3); border-radius: 99px; padding: 3px 7px; font-size: 8.5px; }
+.m08 li .go.on { background: #ff4f8b; border-color: #ff4f8b; color: #22103a; }
+.m08 .vid { height: 316px; border-radius: 20px; }
+.m08 .vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34, 16, 58, .45), transparent 30%, transparent 55%, rgba(34, 16, 58, .85)); }
+.m08 .vl { position: absolute; z-index: 2; top: 10px; left: 10px; background: #ff4f8b; color: #22103a; font-size: 8.5px; font-weight: 700; padding: 4px 7px; border-radius: 99px; }
+.m08 .pb { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 20px; }
+.m08 .pb i { width: 42px; height: 42px; border-radius: 50%; background: #ffb21a; box-shadow: 0 0 0 5px rgba(255, 178, 26, .3); position: relative; }
+.m08 .pb i::after { content: ""; position: absolute; left: 55%; top: 50%; transform: translate(-50%, -50%); border-left: 12px solid #2a1400; border-block: 8px solid transparent; }
+.m08 .reel { display: flex; gap: 8px; margin: 16px -16px 0; padding: 0 16px; align-items: center; }
+.m08 .reel .ph { flex: none; height: 96px; width: 144px; border-radius: 12px; filter: saturate(.35) brightness(.7); transform: scale(.92); }
+.m08 .reel .ph.c { filter: none; transform: none; height: 112px; width: 168px; }
+.m08 .reel .ph.t { width: 80px; }
+.m08 .agh { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; font-size: 26px; font-weight: 700; letter-spacing: -.035em; text-transform: uppercase; }
+.m08 .agh .serif { text-transform: none; color: #ff4f8b; letter-spacing: 0; }
+.m08 .dock { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 12px; border-radius: 99px; background: rgba(51, 25, 90, .95); border: 1px solid rgba(255, 226, 207, .2); box-shadow: 0 10px 26px rgba(0, 0, 0, .5); font-size: 10px; white-space: nowrap; }
+.m08 .dock i { width: 6px; height: 6px; border-radius: 50%; background: #ff4f8b; }
+.m08 .dock span.b { background: #ffb21a; color: #2a1400; padding: 4px 8px; border-radius: 99px; font-weight: 700; }
+.m08 .dock span.p { background: #ff4f8b; color: #22103a; padding: 4px 8px; border-radius: 99px; font-weight: 700; }
+
+@media (max-width: 620px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about { grid-template-columns: 1fr; }
+  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mock { height: 640px; }
+  .m05 .peek, .m05 .row em { display: none; }
+  .m05 .row { grid-template-columns: 64px 1fr auto; gap: 8px; }
+  .m05 .row .d { font-size: 20px; }
+  .m05 .ag-h b { font-size: 36px; }
+  .m05 h4 { font-size: 44px; }
+  .m06 .b1, .m06 .b2 { font-size: 64px; }
+  .m07 { grid-template-columns: 1fr; }
+  .m07 .side { display: none; }
+  .m08 .hero { grid-template-columns: 1fr; }
+  .m08 .vid { height: 200px; order: -1; }
+}
+</style>
+</head>
+<body>
+<div class="cx" id="cx">
+  <div class="tabs" role="tablist" aria-label="Conceitos da ronda 2">
+    <button class="tab" type="button" role="tab" id="tab-05" aria-controls="mock-05" aria-selected="true"><b>05 Holofote <span class="rec">recomendado</span></b><small>Palco noturno, foco de luz</small></button>
+    <button class="tab" type="button" role="tab" id="tab-06" aria-controls="mock-06" aria-selected="false" tabindex="-1"><b>06 Lambe-Lambe</b><small>Cartaz de rua, duotone</small></button>
+    <button class="tab" type="button" role="tab" id="tab-07" aria-controls="mock-07" aria-selected="false" tabindex="-1"><b>07 Lente Azul</b><small>Ecrã dividido, lente que sobe</small></button>
+    <button class="tab" type="button" role="tab" id="tab-08" aria-controls="mock-08" aria-selected="false" tabindex="-1"><b>08 Temporada</b><small>Vídeo primeiro, rolo de fotos</small></button>
+  </div>
+
+  <div class="stage">
+    <!-- 05 -->
+    <div class="mock m05" id="mock-05" role="tabpanel" aria-labelledby="tab-05" data-key="05">
+      <div class="hero ph">
+        <img class="dim" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="">
+        <img class="lit" src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt="Palco com luzes amarelas e violeta sobre o público (foto ilustrativa)">
+        <div class="nav"><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span>Agenda</span><span>Ao vivo</span><span>Música</span><span>Contratar</span><span class="pill">Pedir data</span></div>
+        <div class="copy">
+          <p class="kick"><i></i>Ao vivo · temporada 2026/27</p>
+          <h4 class="cond"><span>A festa</span><span>vê-se melhor</span><span class="acc">de óculos escuros.</span></h4>
+          <div class="foot"><p class="next"><small>Próximo concerto</small><b class="cond">14 nov</b>Lisboa · Cais do Som →</p><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt=""></div>
+        </div>
+        <span class="ill">Foto ilustrativa · PinkBeachPlanet · CC BY-SA 4.0</span>
+      </div>
+      <p class="tick cond">14 nov Lisboa<i>✦</i>22 nov Porto<i>✦</i>05 dez Madrid<i>✦</i>31 dez Salvador<i>✦</i>16 jan Coimbra<i>✦</i>06 fev Recife</p>
+      <div class="ag">
+        <div class="ag-h"><b class="cond">Agenda</b><span class="seg"><span class="on">Lista</span><span>Mês</span></span><span class="flt">Festivais</span></div>
+        <div class="row"><span class="d cond">14 nov</span><span class="c cond">Lisboa</span><em>Cais do Som · Sala</em><span class="tk">Bilhetes</span></div>
+        <div class="row hot"><span class="d cond">22 nov</span><span class="c cond">Porto</span><em>Jardim do Rio · Rua</em><span class="tk" style="background:none;color:#f4f1e8;border:1px solid rgba(244,241,232,.3)">Entrada livre</span></div>
+        <div class="row"><span class="d cond">05 dez</span><span class="c cond">Madrid</span><em>Sala Trópico · Sala</em><span class="tk">Bilhetes</span></div>
+        <div class="peek ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/hands-daylight-1000.webp" alt=""></div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="mock m06" id="mock-06" role="tabpanel" aria-labelledby="tab-06" data-key="06" hidden>
+      <div class="strip"><b>Óculos Escuros</b><span>Agenda</span><span>Vídeos</span><span>Música</span><span>Contratar</span><span>@axeoculosescuros</span></div>
+      <p class="big b1">Óculos</p>
+      <div class="col">
+        <div class="duo q1"><img src="/var/www/node/oculosescuro/designs/assets/photos/band-festival-evening-1000.webp" alt="Banda num festival (foto ilustrativa, duotone)"></div>
+        <div class="duo q2"><img src="/var/www/node/oculosescuro/designs/assets/photos/hands-daylight-1000.webp" alt=""></div>
+        <div class="duo q3"><img src="/var/www/node/oculosescuro/designs/assets/photos/bongo-hands-1000.webp" alt=""></div>
+        <img class="stk" src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros">
+        <span class="ill">Fotos ilustrativas · Shixart1985, EGilham, J. C. Velásquez Mejía</span>
+      </div>
+      <p class="big b2">Escuros</p>
+      <p class="rib">Ao vivo ✺ Na rua ✺ Festivais ✺ Salas ✺ Festas privadas ✺ Ao vivo ✺ Na rua</p>
+      <p class="rib ink">Temporada 26/27 ● Datas demo ● Temporada 26/27 ● Datas demo ● Temporada 26/27</p>
+      <div class="wall">
+        <div class="po"><div class="duo" style="background:#ff5c9a;--sh:#14206e"><img src="/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp" alt=""></div><div class="dd"><b>14</b><span>nov</span></div><p>Lisboa</p><small>Cais do Som · Sala</small></div>
+        <div class="po"><div class="duo" style="background:#ff7a2e;--sh:#083d21"><img src="/var/www/node/oculosescuro/designs/assets/photos/samba-rua-1000.webp" alt=""></div><div class="dd"><b>22</b><span>nov</span></div><p>Porto</p><small>Jardim do Rio · Rua</small></div>
+        <div class="po" style="position:relative"><div class="duo" style="background:#ff5c9a;--sh:#14206e"><img src="/var/www/node/oculosescuro/designs/assets/photos/guitarist-blue-1000.webp" alt=""></div><span class="stamp">Esgotado</span><div class="dd"><b>16</b><span>jan</span></div><p>Coimbra</p><small>Teatro do Largo</small></div>
+        <div class="po"><div class="duo" style="background:#ffd23f;--sh:#14206e"><img src="/var/www/node/oculosescuro/designs/assets/photos/hands-backlit-1000.webp" alt=""></div><div class="dd"><b>13</b><span>fev</span></div><p>Salvador</p><small>Circuito da Orla</small></div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="mock m07" id="mock-07" role="tabpanel" aria-labelledby="tab-07" data-key="07" hidden>
+      <div class="side">
+        <img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros">
+        <div class="nv"><span>Início</span><span class="on">Agenda</span><span>Ao vivo</span><span>Música</span><span>Contratar</span></div>
+        <div class="nx"><small>Próximo concerto · demo</small><b><span>14</span> nov</b>Lisboa · Cais do Som</div>
+        <span class="cta">Pedir data</span>
+        <span class="tg"><i></i>Tirar os óculos a todas as fotos</span>
+      </div>
+      <div class="flow">
+        <div class="lens ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/band-festival-evening-1000.webp" alt="Banda num festival, metade vista pela lente azul (foto ilustrativa)"><span class="edge"></span><span class="ill">Foto ilustrativa · Shixart1985 · CC BY 2.0</span></div>
+        <h4>Tire os óculos. <span>Veja a festa.</span></h4>
+        <div class="cal">
+          <div class="cal-h">Novembro 2026 <small>Mês · Lista · Salas · Festivais · Rua</small></div>
+          <div class="g">
+            <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            <span>10</span><span>11</span><span>12</span><span>13</span><span class="sel"><b>14</b> Lisboa</span><span>15</span><span>16</span>
+            <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span><b>22</b> Porto</span><span>23</span>
+            <span>24</span><span>25</span><span>26</span><span>27</span><span class="hold">28</span><span>29</span><span>30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="mock m08" id="mock-08" role="tabpanel" aria-labelledby="tab-08" data-key="08" hidden>
+      <div class="top"><img src="/var/www/node/oculosescuro/designs/assets/logo-320.webp" alt="Óculos Escuros"><span>Capa</span><span>Agenda</span><span>Vídeos</span><span>Música</span><span>Contratar</span><span class="pl">Contratar</span></div>
+      <div class="hero">
+        <div>
+          <p class="eb"><i></i>Temporada 2026/27</p>
+          <h4>Ao vivo <span class="serif">esta temporada</span></h4>
+          <ol>
+            <li><span class="dt">14.11</span><span>Lisboa<small>Cais do Som</small></span><span class="go on">Vou ✓</span></li>
+            <li><span class="dt">22.11</span><span>Porto<small>Jardim do Rio · entrada livre</small></span><span class="go">Eu vou</span></li>
+            <li><span class="dt">05.12</span><span>Madrid<small>Sala Trópico</small></span><span class="go">Eu vou</span></li>
+          </ol>
+        </div>
+        <div class="vid ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/stadium-sunset-1000.webp" alt="Pôr do sol sobre um estádio cheio (foto ilustrativa)"><span class="vl">Sessão ao vivo</span><span class="pb serif"><i></i>Ver a sessão</span><span class="ill">Foto ilustrativa · Núria · CC BY-SA 2.0</span></div>
+      </div>
+      <div class="reel">
+        <div class="ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/band-stage-violet-1000.webp" alt=""></div>
+        <div class="ph t"><img src="/var/www/node/oculosescuro/designs/assets/photos/conga-hand-1000.webp" alt=""></div>
+        <div class="ph c"><img src="/var/www/node/oculosescuro/designs/assets/photos/hands-backlit-1000.webp" alt=""></div>
+        <div class="ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/samba-rua-1000.webp" alt=""></div>
+        <div class="ph"><img src="/var/www/node/oculosescuro/designs/assets/photos/band-festival-evening-1000.webp" alt=""></div>
+      </div>
+      <p class="agh">Agenda <span class="serif">da temporada</span></p>
+      <div class="dock"><i></i><span><b>Próximo:</b> 14 nov · Lisboa</span><span class="b">Bilhetes</span><span class="p">Contratar</span></div>
+    </div>
+  </div>
+
+  <p style="font-size:11px;color:var(--muted);margin:10px 0">Estudos de layout · Fotografias ilustrativas · Concertos e reservas de demonstração.</p>
+  <div class="about" aria-live="polite">
+    <h3 data-a="name">05 · Holofote</h3>
+    <p data-a="thesis"><b>Ideia:</b> fotografia de palco a toda a largura, escurecida em azul; um foco de luz percorre o herói e revela a cor. Lista de datas com foto que segue o cursor.</p>
+    <p data-a="refs"><b>Referências:</b> tameimpala.com, arcticmonkeys.com</p>
+    <p data-a="type"><b>Tipo:</b> Big Shoulders Display · Schibsted Grotesk · Martian Mono</p>
+    <div><p><b>Cores</b></p><div class="chips" data-a="chips"><i style="background:#070a1f"></i><i style="background:#f4f1e8"></i><i style="background:#ffc21a"></i><i style="background:#ff3f8e"></i><i style="background:#4a76ff"></i></div></div>
+  </div>
+
+  <div class="thumbs" aria-label="Miniaturas">
+    <button class="th" type="button" data-go="05" aria-current="true"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/stage-lights-1000.webp)">05</span></span><span class="lbl">05 Holofote<small>noite · foco de luz</small></span></button>
+    <button class="th" type="button" data-go="06"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/band-festival-evening-1000.webp)">06</span></span><span class="lbl">06 Lambe-Lambe<small>cartaz · duotone</small></span></button>
+    <button class="th" type="button" data-go="07"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/guitarist-blue-1000.webp)">07</span></span><span class="lbl">07 Lente Azul<small>ecrã dividido · lente</small></span></button>
+    <button class="th" type="button" data-go="08"><span class="th-box"><span class="th-fallback" style="background-image:url(/var/www/node/oculosescuro/designs/assets/photos/stadium-sunset-1000.webp)">08</span></span><span class="lbl">08 Temporada<small>vídeo · rolo de fotos</small></span></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('cx');
+  var info = {
+    '05': { name: '05 · Holofote (recomendado)', thesis: 'fotografia de palco a toda a largura, escurecida em azul; um foco de luz percorre o herói e revela a cor. Lista de datas com foto que segue o cursor, pedido de data em modal de 3 passos.', refs: 'tameimpala.com, arcticmonkeys.com', type: 'Big Shoulders Display · Schibsted Grotesk · Martian Mono', chips: ['#070a1f', '#f4f1e8', '#ffc21a', '#ff3f8e', '#4a76ff'] },
+    '06': { name: '06 · Lambe-Lambe', thesis: 'cartaz de rua em papel amarelo; fotos em duotone rosa/azul que ganham cor ao passar o rato; o nome estica até encher a largura (eixo wdth). Agenda como parede de cartazes, sábados livres abrem o pedido.', refs: 'gorillaz.com, tankandthebangas.com', type: 'Anybody (variável 50–150) · Hanken Grotesk · Azeret Mono', chips: ['#ffd23f', '#14206e', '#ff2e7e', '#c80f57', '#fff8e7'] },
+    '07': { name: '07 · Lente Azul', thesis: 'coluna azul fixa com navegação e próxima data; à direita, cada foto chega com a lente azul e “tira os óculos” ao passar o meio do ecrã. Calendário mensal por defeito e pedido de data na própria página.', refs: 'parcelsmusic.com, vulfpeck.com', type: 'Cabinet Grotesk · Satoshi · Geist Mono', chips: ['#eef2fb', '#071a5e', '#1238c9', '#ff4f1f', '#ffffff'] },
+    '08': { name: '08 · Temporada', thesis: 'vídeo ao vivo no herói ao lado das próximas datas com “Eu vou”; rolo de fotos que anda para o lado com o scroll; calendário com painel de concerto; barra fixa com bilhetes e contratar.', refs: 'ivetesangalo.com, snarkypuppy.com', type: 'Familjen Grotesk + Bodoni Moda itálico · Red Hat Mono', chips: ['#22103a', '#33195a', '#ff4f8b', '#ffb21a', '#ffe2cf'] }
+  };
+  var tabs = root.querySelectorAll('[role="tab"]'), mocks = root.querySelectorAll('.stage > .mock'), ths = root.querySelectorAll('.th');
+  function show(k, focus) {
+    tabs.forEach(function (t) { var on = t.id === 'tab-' + k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    mocks.forEach(function (m) { m.hidden = m.getAttribute('data-key') !== k; });
+    ths.forEach(function (b) { if (b.getAttribute('data-go') === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var i = info[k];
+    root.querySelector('[data-a="name"]').textContent = i.name;
+    root.querySelector('[data-a="thesis"]').innerHTML = '<b>Ideia:</b> ' + i.thesis;
+    root.querySelector('[data-a="refs"]').innerHTML = '<b>Referências:</b> ' + i.refs;
+    root.querySelector('[data-a="type"]').innerHTML = '<b>Tipo:</b> ' + i.type;
+    root.querySelector('[data-a="chips"]').innerHTML = i.chips.map(function (c) { return '<i style="background:' + c + '" title="' + c + '"></i>'; }).join('');
+  }
+  tabs.forEach(function (t, n) {
+    t.addEventListener('click', function () { show(t.id.slice(4)); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(n + d + tabs.length) % tabs.length].id.slice(4), true); }
+    });
+  });
+  ths.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-go')); }); });
+
+  /* Miniaturas: cópias reais das maquetas, reduzidas */
+  ths.forEach(function (b) {
+    var k = b.getAttribute('data-go'), src = root.querySelector('.stage > .mock[data-key="' + k + '"]');
+    var box = b.querySelector('.th-box'), wrap = document.createElement('span');
+    wrap.className = 'th-scale'; wrap.setAttribute('aria-hidden', 'true');
+    var c = src.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('role'); c.removeAttribute('aria-labelledby'); c.hidden = false;
+    c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    c.querySelectorAll('img').forEach(function (im) { im.alt = ''; });
+    wrap.appendChild(c); box.innerHTML = ''; box.appendChild(wrap);
+  });
+  function scale() {
+    ths.forEach(function (b) { var box = b.querySelector('.th-box'), w = box.clientWidth; var s = b.querySelector('.th-scale'); if (s && w) s.style.transform = 'scale(' + (w / 728) + ')'; });
+  }
+  scale(); window.addEventListener('resize', scale);
+})();
+</script>
+</body>
+</html>

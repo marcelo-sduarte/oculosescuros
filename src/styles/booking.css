@@ -1,0 +1,18 @@
+/* Ribalta (Holofote 09) · janela do pedido de data. */
+/* ---------- Diálogo ---------- */
+.bk-wrap { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.bk-side { position: relative; display: flex; align-items: flex-end; min-height: 100%; padding: 1.6rem; overflow: hidden; }
+.bk-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bk-side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 10, 31, .96), rgba(7, 10, 31, .2)); }
+.bk-side > div { position: relative; z-index: 1; }
+.bk-side h2 { margin: 0 0 .5rem; font: 900 2.6rem/.88 var(--display); text-transform: uppercase; }
+.bk-side p:last-child { margin: 0; color: #d5d8ec; font-size: .92rem; }
+.bk-main { padding: 2rem 2rem 1.6rem; }
+.bk-close { position: absolute; top: .9rem; right: .9rem; cursor: pointer; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--bk-line); background: var(--bk-bg); color: var(--paper); }
+.bk-close:hover { border-color: var(--sun); color: var(--sun); }
+.bk-success .bk-actions { justify-content: flex-start; flex-wrap: wrap; }
+a.bk-btn { display: inline-block; text-decoration: none; }
+@media (max-width: 900px) {
+  .bk-wrap { grid-template-columns: 1fr; }
+  .bk-side { min-height: 170px; }
+}

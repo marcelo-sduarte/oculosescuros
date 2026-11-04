@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt" data-theme="sol">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros — Conceito 3: Lente</title>
+<meta name="description" content="Protótipo de design: a página vista através das lentes dos óculos, com modo sol e modo óculos postos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Aplica o tema antes de pintar para evitar o "flash"
+  (function () {
+    var t = null; try { t = localStorage.getItem('oe-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oculos' : 'sol';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="proto-bar" role="note">Protótipo · Conceito 3 de 4 · datas, faixas e vídeo são de demonstração · <a href="../index.html">ver todos</a></div>
+
+<header class="top">
+  <a class="top__brand" href="#inicio"><picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt="Óculos Escuros — início"></picture></a>
+  <nav aria-label="Principal"><a href="#agenda">Agenda</a><a href="#musica">Música</a><a href="#contratar">Contratar</a></nav>
+  <button class="switch" type="button" data-theme-toggle aria-pressed="false">
+    <svg viewBox="0 0 64 24" width="40" height="15" aria-hidden="true"><path d="M2 3h60v5h-3c-1 10-4 14-12 14s-11-5-12-12h-6c-1 7-4 12-12 12S6 18 5 8H2z"/></svg>
+    <span data-theme-label>Pôr os óculos</span>
+  </button>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero__logo">
+      <picture><source srcset="../assets/logo-640.webp" type="image/webp"><img src="../assets/logo-640.png" width="640" height="535" alt="Óculos Escuros"></picture>
+    </h1>
+    <p class="hero__ask">Tudo fica melhor <em>de óculos postos</em>.</p>
+
+    <div class="glasses">
+      <article class="lens lens--l" aria-labelledby="next-title">
+        <p class="lens__eyebrow">Próximo concerto · demo</p>
+        <h2 id="next-title" class="lens__title">6 fev<br>Porto</h2>
+        <p>Bloco da Ribeira · 16h00</p>
+        <button class="pill" type="button" data-ics data-date="2027-02-06" data-title="Bloco da Ribeira" data-place="Porto">Adicionar ao calendário</button>
+        <span class="glare" aria-hidden="true"></span>
+      </article>
+      <span class="bridge" aria-hidden="true"></span>
+      <article class="lens lens--r" aria-labelledby="live-title">
+        <p class="lens__eyebrow">Ao vivo · demo</p>
+        <h2 id="live-title" class="lens__title">Ver um<br>concerto</h2>
+        <button class="play" type="button" data-video aria-pressed="false"><span aria-hidden="true">▶</span> Ver vídeo</button>
+        <p class="lens__note" data-video-note aria-live="polite">Nada carrega até carregares em ver.</p>
+        <span class="glare" aria-hidden="true"></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="agenda wrap" id="agenda" aria-labelledby="agenda-title">
+    <h2 id="agenda-title" class="h2">Agenda</h2>
+    <table class="dates">
+      <caption>Datas de demonstração — nenhuma destas datas é real.</caption>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Evento</th><th scope="col"><span class="sr-only">Bilhetes</span></th></tr></thead>
+      <tbody>
+        <tr><td>06 fev 2027</td><td>Porto, PT</td><td>Bloco da Ribeira</td><td><span class="muted">Entrada livre</span></td></tr>
+        <tr><td>12 jun 2027</td><td>Lisboa, PT</td><td>Arraial do Largo</td><td><span class="muted">Bilhetes em breve</span></td></tr>
+        <tr><td>25 jun 2027</td><td>Setúbal, PT</td><td>Festa da Vila</td><td><span class="muted">Entrada livre</span></td></tr>
+        <tr><td>10 – 11 jul 2027</td><td>Coimbra, PT</td><td>Praia Fluvial Fest</td><td><span class="muted">Bilhetes em breve</span></td></tr>
+        <tr><td>07 ago 2027</td><td>Faro, PT</td><td>Noite de Verão</td><td><span class="muted">Bilhetes em breve</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="music" id="musica" aria-labelledby="mu-title">
+    <div class="wrap">
+      <h2 id="mu-title" class="h2">Música</h2>
+      <p class="sub">Três reflexos para preencher quando houver gravações. Nomes de demonstração.</p>
+      <ul class="reflections">
+        <li class="refl refl--a"><span class="refl__n">Sol na Lente</span><span class="refl__s">Single · demo</span></li>
+        <li class="refl refl--b"><span class="refl__n">Conga da Esquina</span><span class="refl__s">Single · demo</span></li>
+        <li class="refl refl--c"><span class="refl__n">Hibisco</span><span class="refl__s">Ao vivo · demo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hire wrap" id="contratar" aria-labelledby="hire-title">
+    <div class="hire__intro">
+      <h2 id="hire-title" class="h2">Contratar</h2>
+      <p>Diz-nos o tipo de festa, a data e o sítio. Respondemos com formato e proposta.</p>
+    </div>
+    <form class="form" data-booking>
+      <fieldset class="chips">
+        <legend>Tipo de evento</legend>
+        <label><input type="radio" name="tipo" value="arraial" required> Arraial</label>
+        <label><input type="radio" name="tipo" value="festival"> Festival</label>
+        <label><input type="radio" name="tipo" value="casamento"> Casamento</label>
+        <label><input type="radio" name="tipo" value="empresa"> Empresa</label>
+        <label><input type="radio" name="tipo" value="outro"> Outro</label>
+      </fieldset>
+      <div class="row">
+        <label for="c3-data">Data<input id="c3-data" name="data" type="date" required></label>
+        <label for="c3-local">Localidade<input id="c3-local" name="local" required></label>
+      </div>
+      <div class="row">
+        <label for="c3-nome">Nome<input id="c3-nome" name="nome" autocomplete="name" required></label>
+        <label for="c3-email">Email<input id="c3-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <button class="pill pill--solid" type="submit">Pedir proposta</button>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram · @axeoculosescuros</a>
+  <p>© <span data-year></span> Óculos Escuros · Protótipo de design. Datas, faixas e vídeo são fictícios.</p>
+</footer>
+
+<script src="../assets/shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

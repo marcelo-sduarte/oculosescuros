@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros — Conceito 4: Contratar</title>
+<meta name="description" content="Protótipo de design: página pensada para programadores e organizadores contratarem a banda Óculos Escuros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="proto-bar" role="note">Protótipo · Conceito 4 de 4 · formatos, datas, disponibilidade e vídeo são de demonstração · <a href="../index.html">ver todos</a></div>
+
+<header class="top wrap">
+  <a class="top__brand" href="#inicio"><picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt="Óculos Escuros — início"></picture></a>
+  <nav aria-label="Principal">
+    <a href="#formatos">formatos</a><a href="#disponibilidade">disponibilidade</a><a href="#agenda">agenda</a><a href="#contactos">contactos</a>
+  </nav>
+  <a class="top__cta" href="#pedido">Pedir proposta</a>
+</header>
+
+<main id="conteudo">
+  <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__art">
+      <picture><source srcset="../assets/logo-640.webp" type="image/webp"><img src="../assets/logo-640.png" width="640" height="535" alt="Óculos Escuros"></picture>
+    </div>
+    <div class="hero__copy">
+      <h1 id="hero-title">Contrate a festa.<br><span>Nós levamos as congas.</span></h1>
+      <p class="lede">Para programadores de festas, festivais e eventos privados: escolha um formato, veja as datas livres e peça uma proposta em três passos.</p>
+    </div>
+  </section>
+
+  <section class="formats" id="formatos" aria-labelledby="f-title">
+    <div class="wrap">
+      <header class="sec-head"><h2 id="f-title">Formatos</h2><p class="demo">Exemplos — a banda define os reais no Payload.</p></header>
+      <div class="cards">
+        <article class="card card--y">
+          <h3>Bloco de rua</h3>
+          <p>Percussão em movimento, para cortejos e arraiais.</p>
+          <dl><dt>Duração</dt><dd>60–90 min</dd><dt>Espaço</dt><dd>Rua / praça</dd><dt>Som</dt><dd>Acústico</dd></dl>
+          <button type="button" data-pick="bloco">Escolher este formato</button>
+        </article>
+        <article class="card card--p">
+          <h3>Palco</h3>
+          <p>Concerto completo, com sistema de som do promotor.</p>
+          <dl><dt>Duração</dt><dd>75–120 min</dd><dt>Espaço</dt><dd>Palco 6×4 m mín.</dd><dt>Som</dt><dd>Rider técnico</dd></dl>
+          <button type="button" data-pick="palco">Escolher este formato</button>
+        </article>
+        <article class="card card--b">
+          <h3>Festa privada</h3>
+          <p>Casamentos, aniversários e eventos de empresa.</p>
+          <dl><dt>Duração</dt><dd>2 × 45 min</dd><dt>Espaço</dt><dd>Interior ou exterior</dd><dt>Som</dt><dd>A combinar</dd></dl>
+          <button type="button" data-pick="privado">Escolher este formato</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="book wrap" aria-label="Disponibilidade e pedido">
+    <div class="cal" id="disponibilidade">
+      <header class="cal__head">
+        <h2>Disponibilidade</h2>
+        <p class="demo">Calendário fictício</p>
+      </header>
+      <div class="cal__nav">
+        <button type="button" data-month="-1" aria-label="Mês anterior">←</button>
+        <p class="cal__month" aria-live="polite" data-month-label></p>
+        <button type="button" data-month="1" aria-label="Mês seguinte">→</button>
+      </div>
+      <div class="cal__grid" data-cal></div>
+      <ul class="legend"><li><i class="k k--free"></i>Livre — escolha para pedir</li><li><i class="k k--held"></i>Pré-reservado</li><li><i class="k k--busy"></i>Ocupado</li></ul>
+    </div>
+
+    <form class="wizard" id="pedido" data-booking aria-labelledby="w-title">
+      <h2 id="w-title">Pedido de proposta</h2>
+      <ol class="steps" aria-label="Passos">
+        <li data-step-tab="1" aria-current="step">Formato</li><li data-step-tab="2">Data e local</li><li data-step-tab="3">Contacto</li>
+      </ol>
+
+      <fieldset data-step="1">
+        <legend>Que formato procura?</legend>
+        <label for="c4-formato">Formato
+          <select id="c4-formato" name="formato" required>
+            <option value="">Escolha…</option><option value="bloco">Bloco de rua</option><option value="palco">Palco</option><option value="privado">Festa privada</option><option value="nao-sei">Ainda não sei</option>
+          </select>
+        </label>
+        <label for="c4-publico">Público esperado
+          <select id="c4-publico" name="publico" required>
+            <option value="">Escolha…</option><option>Até 100 pessoas</option><option>100 – 500</option><option>500 – 2000</option><option>Mais de 2000</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <legend>Quando e onde?</legend>
+        <label for="c4-data">Data<input id="c4-data" name="data" type="date" required></label>
+        <label for="c4-local">Localidade<input id="c4-local" name="local" required></label>
+        <label for="c4-espaco">Espaço (opcional)<input id="c4-espaco" name="espaco" placeholder="ex.: praça, quinta, pavilhão"></label>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <legend>Para quem respondemos?</legend>
+        <label for="c4-nome">Nome<input id="c4-nome" name="nome" autocomplete="name" required></label>
+        <label for="c4-org">Entidade (opcional)<input id="c4-org" name="entidade" autocomplete="organization"></label>
+        <label for="c4-email">Email<input id="c4-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="c4-msg">Notas (opcional)<textarea id="c4-msg" name="notas" rows="3"></textarea></label>
+      </fieldset>
+
+      <div class="wizard__nav">
+        <button class="ghost" type="button" data-prev hidden>← Voltar</button>
+        <button class="go" type="button" data-next>Seguinte →</button>
+        <button class="go" type="submit" data-submit hidden>Pedir proposta</button>
+      </div>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="proof" aria-labelledby="p-title">
+    <div class="wrap proof__grid">
+      <div class="clip">
+        <h2 id="p-title">Um minuto ao vivo</h2>
+        <button class="clip__btn" type="button" data-video aria-pressed="false"><span aria-hidden="true">▶</span> Ver excerto <span class="demo">demo</span></button>
+        <p class="small" data-video-note aria-live="polite">Nada carrega até carregar em ver.</p>
+      </div>
+      <ul class="kit">
+        <li><span>Rider técnico (PDF)</span><span class="demo">brevemente</span></li>
+        <li><span>Fotografias de imprensa</span><span class="demo">brevemente</span></li>
+        <li><span>Biografia curta</span><span class="demo">brevemente</span></li>
+        <li><span>Repertório e duração</span><span class="demo">brevemente</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="agenda wrap" id="agenda" aria-labelledby="a-title">
+    <header class="sec-head"><h2 id="a-title">Agenda</h2><p class="demo">Datas fictícias</p></header>
+    <ul class="gigs">
+      <li><time datetime="2027-02-06">06.02.27</time><span>Bloco da Ribeira</span><span>Porto</span><span class="tagline">Bloco de rua</span></li>
+      <li><time datetime="2027-06-12">12.06.27</time><span>Arraial do Largo</span><span>Lisboa</span><span class="tagline">Palco</span></li>
+      <li><time datetime="2027-06-25">25.06.27</time><span>Festa da Vila</span><span>Setúbal</span><span class="tagline">Palco</span></li>
+      <li><time datetime="2027-08-07">07.08.27</time><span>Noite de Verão</span><span>Faro</span><span class="tagline">Palco</span></li>
+    </ul>
+  </section>
+
+  <section class="contacts" id="contactos" aria-labelledby="ct-title">
+    <div class="wrap contacts__grid">
+      <h2 id="ct-title">contactos</h2>
+      <dl>
+        <div><dt>booking</dt><dd>a confirmar pela banda</dd></div>
+        <div><dt>management</dt><dd>a confirmar pela banda</dd></div>
+        <div><dt>imprensa</dt><dd>a confirmar pela banda</dd></div>
+        <div><dt>instagram</dt><dd><a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">@axeoculosescuros</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>© <span data-year></span> Óculos Escuros · Protótipo de design. Formatos, datas, disponibilidade e vídeo são fictícios.</p>
+  <a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram</a>
+</footer>
+
+<script src="../assets/shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · Plano-Sequência (Holofote 11)</title>
+<meta name="description" content="Protótipo de homepage: sequência fotográfica, rota da temporada, sessão ao vivo e pedido de data da banda Óculos Escuros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/round2.css">
+<link rel="stylesheet" href="../assets/holofote-family.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#agenda">Saltar para a agenda</a>
+
+<header class="nav" data-nav>
+  <a class="nav-logo" href="#topo" aria-label="Óculos Escuros, início">
+    <picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt=""></picture>
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a class="nav-link" href="#agenda">Rota</a></li>
+      <li><a class="nav-link" href="#ao-vivo">Sessão</a></li>
+      <li><a class="nav-link" href="#musica">Música</a></li>
+      <li><a class="nav-link" href="#contratar">Contratar</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="#contratar">Pedir data</a>
+</header>
+
+<main>
+  <section class="seq" id="topo" data-seq aria-roledescription="sequência de fotografias" aria-label="Sequência de abertura">
+    <div class="seq-frame">
+      <figure class="shot is-on" data-shot="stage-lights" data-caption="Primeiro, as luzes." data-by="PinkBeachPlanet, CC BY-SA 4.0">
+        <img src="../assets/photos/stage-lights-2000.webp" width="2000" height="1335" alt="Palco com feixes de luz amarela e violeta sobre o público (fotografia ilustrativa)." fetchpriority="high">
+      </figure>
+      <figure class="shot" data-shot="guitarist-blue" data-caption="Depois, a banda entra." data-by="Shixart1985, CC BY 2.0">
+        <img src="../assets/photos/guitarist-blue-2000.webp" width="2000" height="1334" alt="Guitarrista sob luz azul num palco (fotografia ilustrativa)." loading="lazy">
+      </figure>
+      <figure class="shot" data-shot="bongo-hands" data-caption="As congas marcam o passo." data-by="Julio César Velásquez Mejía, CC BY 4.0">
+        <img src="../assets/photos/bongo-hands-2000.webp" width="2000" height="1334" alt="Percussionista a tocar bongós em palco (fotografia ilustrativa)." loading="lazy">
+      </figure>
+      <figure class="shot" data-shot="phone-lights" data-caption="E a plateia acende." data-by="PinkBeachPlanet, CC BY-SA 4.0">
+        <img src="../assets/photos/phone-lights-2000.webp" width="2000" height="1335" alt="Plateia noturna com luzes de telemóvel diante do palco (fotografia ilustrativa)." loading="lazy">
+      </figure>
+      <span class="seq-shade" aria-hidden="true"></span>
+
+      <div class="seq-copy">
+        <p class="kicker"><span class="live-dot" aria-hidden="true"></span> Ao vivo · temporada 2026/27</p>
+        <h1 class="seq-title"><span class="tl">Uma noite.</span><span class="tl tl-acc">Sem cortes.</span></h1>
+        <p class="seq-lede">Do primeiro acorde ao último tema: concertos em sala, festivais e festas privadas.</p>
+      </div>
+      <p class="seq-sub" data-sub aria-hidden="true">Primeiro, as luzes.</p>
+      <p class="seq-credit" data-credit>Foto ilustrativa · não é a banda · PinkBeachPlanet, CC BY-SA 4.0</p>
+    </div>
+
+    <div class="seq-bar">
+      <div class="scenes" role="group" aria-label="Escolher fotografia da sequência">
+        <button type="button" class="scene" data-go="0" aria-label="Fotografia 1 de 4: luzes" aria-pressed="true"><span class="sc-n">1</span><span class="sc-l">Luzes</span><i aria-hidden="true"></i></button>
+        <button type="button" class="scene" data-go="1" aria-label="Fotografia 2 de 4: banda" aria-pressed="false"><span class="sc-n">2</span><span class="sc-l">Banda</span><i aria-hidden="true"></i></button>
+        <button type="button" class="scene" data-go="2" aria-label="Fotografia 3 de 4: congas" aria-pressed="false"><span class="sc-n">3</span><span class="sc-l">Congas</span><i aria-hidden="true"></i></button>
+        <button type="button" class="scene" data-go="3" aria-label="Fotografia 4 de 4: plateia" aria-pressed="false"><span class="sc-n">4</span><span class="sc-l">Plateia</span><i aria-hidden="true"></i></button>
+      </div>
+      <button type="button" class="seq-pause" data-seq-pause aria-pressed="false">Pausar</button>
+      <span class="tc" data-tc aria-hidden="true">00:00:00:00</span>
+      <a class="seq-next" href="#agenda"><span>Próximo</span> <b>14 nov · Lisboa</b> <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="route" id="agenda" data-cal aria-labelledby="route-title">
+    <header class="route-head">
+      <div>
+        <p class="eyebrow">Temporada 2026/27 · datas demo</p>
+        <h2 class="route-title" id="route-title" data-reveal>Rota da temporada</h2>
+      </div>
+      <p class="route-note" data-reveal style="--d:.1s">Mapa esquemático: mostra a ordem das datas, não as distâncias. Toque numa paragem para ver o concerto.</p>
+    </header>
+
+    <div class="route-stage">
+      <div class="map-wrap" role="region" aria-label="Mapa esquemático da rota">
+      <div class="map" data-map>
+        <svg class="map-svg" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="map-path-bg" data-path-bg d=""></path>
+          <path class="map-path" data-path d="" pathLength="1"></path>
+        </svg>
+        <span class="map-zone z-br" aria-hidden="true">Brasil</span>
+        <span class="map-zone z-at" aria-hidden="true">Atlântico</span>
+        <span class="map-zone z-ib" aria-hidden="true">Península Ibérica</span>
+        <ol class="stops" data-stops aria-label="Paragens da rota, por ordem"></ol>
+      </div>
+      </div>
+      <article class="stop-card" data-stop-card aria-live="polite"></article>
+    </div>
+
+    <div class="route-cal">
+      <div class="rc-bar">
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" data-cal-view="list" aria-pressed="true">Lista</button>
+          <button type="button" data-cal-view="month" aria-pressed="false">Mês</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar por tipo">
+          <button type="button" data-cal-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-cal-filter="clube" aria-pressed="false">Salas</button>
+          <button type="button" data-cal-filter="festival" aria-pressed="false">Festivais</button>
+          <button type="button" data-cal-filter="rua" aria-pressed="false">Rua</button>
+        </div>
+        <span class="cal-count" data-cal-count aria-live="polite"></span>
+      </div>
+      <ol class="legs" data-cal-list></ol>
+      <div class="month" data-cal-month hidden>
+        <div class="month-head">
+          <button type="button" class="m-nav" data-cal-prev aria-label="Mês anterior">←</button>
+          <h3 data-cal-title aria-live="polite"></h3>
+          <button type="button" class="m-nav" data-cal-next aria-label="Mês seguinte">→</button>
+        </div>
+        <div class="month-body">
+          <div class="cal-grid" data-cal-grid></div>
+          <div class="month-detail" data-cal-detail aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="session" id="ao-vivo" aria-labelledby="session-title">
+    <header class="session-head">
+      <p class="eyebrow">Sessão ao vivo · demo</p>
+      <h2 class="session-title" id="session-title" data-reveal>Três câmaras,<br>um concerto.</h2>
+      <p class="session-note" data-reveal style="--d:.1s">Escolha o ângulo. O vídeo só carrega quando alguém carrega no play.</p>
+    </header>
+    <div class="mixer">
+      <div class="program" data-video data-reveal>
+        <img src="../assets/photos/band-stage-violet-2000.webp" width="2000" height="1331" alt="Câmara 1: a banda em palco vista de trás, luz violeta (fotografia ilustrativa)." loading="lazy">
+        <span class="rec" aria-hidden="true"><i></i> Programa · <b data-cam-label>Câm 1</b></span>
+        <button class="play" type="button" data-video-play aria-expanded="false"><span class="play-ico" aria-hidden="true"></span><span><strong>Câm 1 · Palco</strong><small>Concerto completo · 48 min · demo</small></span></button>
+        <div data-video-note hidden tabindex="-1"><strong>Protótipo</strong><span>Aqui abre o vídeo do YouTube da banda (modo sem cookies), no ângulo escolhido.</span></div>
+      </div>
+      <ul class="angles" role="list" aria-label="Ângulos de câmara">
+        <li data-reveal style="--d:.1s"><button type="button" class="cam" data-clip="band-stage-violet" data-title="Câm 1 · Palco" data-meta="Concerto completo · 48 min" data-cam="Câm 1" aria-pressed="true"><img src="../assets/photos/band-stage-violet-1000.webp" width="1000" height="665" alt="" loading="lazy"><span><b>Câm 1</b> Palco</span></button></li>
+        <li data-reveal style="--d:.2s"><button type="button" class="cam" data-clip="bongo-hands" data-title="Câm 2 · Percussão" data-meta="Concerto completo · 48 min" data-cam="Câm 2" aria-pressed="false"><img src="../assets/photos/bongo-hands-1000.webp" width="1000" height="667" alt="" loading="lazy"><span><b>Câm 2</b> Percussão</span></button></li>
+        <li data-reveal style="--d:.3s"><button type="button" class="cam" data-clip="hands-backlit" data-title="Câm 3 · Plateia" data-meta="Concerto completo · 48 min" data-cam="Câm 3" aria-pressed="false"><img src="../assets/photos/hands-backlit-1000.webp" width="1000" height="610" alt="" loading="lazy"><span><b>Câm 3</b> Plateia</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="score" id="musica" aria-labelledby="score-title">
+    <figure class="score-cover" data-reveal>
+      <img src="../assets/photos/dusk-leap-1000.webp" width="1000" height="656" alt="" loading="lazy">
+      <figcaption>Lente Azul</figcaption>
+    </figure>
+    <div class="score-copy">
+      <p class="eyebrow">Banda sonora · EP demo</p>
+      <h2 class="score-title" id="score-title">Lente Azul</h2>
+      <ol class="cues" data-tracks>
+        <li><button type="button" data-track aria-pressed="false"><span class="cue-t">00:00</span><span class="cue-n">Sol na lente</span><span class="cue-len">3:41</span><span class="cue-bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="cue-t">03:41</span><span class="cue-n">Conga rosa</span><span class="cue-len">4:02</span><span class="cue-bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="cue-t">07:43</span><span class="cue-n">Vê-se melhor</span><span class="cue-len">3:18</span><span class="cue-bar" aria-hidden="true"></span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="cue-t">11:01</span><span class="cue-n">Maré alta</span><span class="cue-len">5:10</span><span class="cue-bar" aria-hidden="true"></span></button></li>
+      </ol>
+      <p class="stream">Ouvir em <a href="#musica">Spotify</a> · <a href="#musica">Apple Music</a> · <a href="#musica">YouTube</a> <span class="muted">(links demo)</span></p>
+    </div>
+  </section>
+
+  <section class="final" id="contratar" aria-labelledby="final-title">
+    <div class="final-copy">
+      <p class="eyebrow">Contratar</p>
+      <h2 class="final-title" id="final-title" data-reveal>Cena final:<br><span>a sua festa.</span></h2>
+      <p class="final-lede" data-reveal style="--d:.1s">Festivais, salas, casamentos, empresas e festas populares. Três passos, na própria página; a banda responde por email.</p>
+      <p class="final-from" data-from aria-live="polite" hidden></p>
+      <div class="final-card" data-booking-mount></div>
+    </div>
+    <figure class="final-photo">
+      <img src="../assets/photos/stadium-sunset-2000.webp" width="2000" height="1494" alt="Estádio cheio ao pôr do sol, céu cor-de-rosa (fotografia ilustrativa)." loading="lazy">
+      <figcaption>Foto ilustrativa · Núria, CC BY-SA 2.0</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="roll" id="contactos" aria-labelledby="roll-title">
+  <h2 class="roll-title" id="roll-title">Créditos</h2>
+  <dl class="roll-list">
+    <div data-reveal><dt>Banda</dt><dd>Óculos Escuros</dd></div>
+    <div data-reveal><dt>Formação</dt><dd>a confirmar pela banda</dd></div>
+    <div data-reveal><dt>Booking</dt><dd>email a confirmar pela banda</dd></div>
+    <div data-reveal><dt>Imprensa</dt><dd>email a confirmar pela banda</dd></div>
+    <div data-reveal><dt>Redes</dt><dd><a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram @axeoculosescuros</a></dd></div>
+    <div data-reveal><dt>Datas, faixas e vídeos</dt><dd>fictícios, só para demonstração</dd></div>
+  </dl>
+  <h3 class="roll-sub" data-reveal>Fotografia de cena<br><small>ilustrativa · não é a banda · Wikimedia Commons</small></h3>
+  <ul class="roll-photos" data-roll-photos></ul>
+  <picture class="roll-logo"><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt="Óculos Escuros"></picture>
+  <p class="foot-proto">Holofote 11 · Plano-Sequência · protótipo de design.</p>
+</footer>
+
+<script src="../assets/round2.js"></script>
+<script src="../assets/holofote-family.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

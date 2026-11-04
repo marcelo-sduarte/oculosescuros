@@ -1,0 +1,12 @@
+/* Ribalta (Holofote 09) · rodapé centrado. */
+/* ---------- Rodapé centrado ---------- */
+.foot { padding: clamp(3.5rem, 8vw, 5.5rem) var(--pad) 2rem; border-top: 1px solid var(--line); display: grid; justify-items: center; text-align: center; }
+.foot-logo img { width: 170px; }
+.contacts { margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, auto); gap: 1rem 3.5rem; }
+.contacts dt { font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .45rem; }
+.contacts dd { margin: 0; }
+.credits { margin-top: 2.5rem; max-width: 760px; }
+.credits-list { text-align: left; }
+@media (max-width: 900px) {
+  .contacts { grid-template-columns: 1fr; }
+}

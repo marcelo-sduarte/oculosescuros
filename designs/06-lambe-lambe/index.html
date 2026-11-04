@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · Lambe-Lambe (conceito 06)</title>
+<meta name="description" content="Protótipo de homepage em estilo cartaz de rua: agenda, vídeos e contratação da banda Óculos Escuros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,300..900;1,50..150,300..900&family=Azeret+Mono:wght@400;600&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/round2.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#agenda">Saltar para a agenda</a>
+
+<header class="strip">
+  <a class="strip-brand" href="#topo">Óculos Escuros</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#video">Vídeos</a></li>
+      <li><a href="#musica">Música</a></li>
+      <li><a href="#contratar">Contratar</a></li>
+    </ul>
+  </nav>
+  <a class="strip-ig" href="https://www.instagram.com/axeoculosescuros/" rel="noopener">@axeoculosescuros</a>
+</header>
+
+<main>
+  <section class="hero" id="topo">
+    <h1 class="mega" aria-label="Óculos Escuros">
+      <span class="mega-a" aria-hidden="true" data-stretch>Óculos</span>
+      <span class="mega-b" aria-hidden="true" data-stretch>Escuros</span>
+    </h1>
+
+    <div class="collage" aria-label="Colagem de fotografias ilustrativas">
+      <figure class="paste p1 duo duo-rose">
+        <img src="../assets/photos/band-festival-evening-2000.webp" width="2000" height="1331" alt="Banda a tocar num festival ao ar livre, à noite (fotografia ilustrativa)." fetchpriority="high">
+        <figcaption>Foto ilustrativa · Shixart1985 · CC BY 2.0</figcaption>
+      </figure>
+      <figure class="paste p2 duo duo-ink">
+        <img src="../assets/photos/hands-daylight-1000.webp" width="1000" height="667" alt="Mãos no ar num concerto ao fim da tarde (fotografia ilustrativa)." loading="eager">
+      </figure>
+      <figure class="paste p3 duo duo-leaf">
+        <img src="../assets/photos/bongo-hands-1000.webp" width="1000" height="667" alt="Mãos a tocar bongós em palco (fotografia ilustrativa)." loading="eager">
+      </figure>
+      <picture class="sticker"><source srcset="../assets/logo-640.webp" type="image/webp"><img src="../assets/logo-640.png" width="640" height="535" alt="Logótipo Óculos Escuros"></picture>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-lede">Congas, cor e rua cheia. A agenda, os vídeos e o pedido de data num só cartaz.</p>
+      <a class="next" href="#agenda"><span class="next-k">Próxima colagem</span><span class="next-d">14.11</span><span class="next-c">Lisboa</span></a>
+      <button class="btn btn-ink" type="button" data-book-open>Contratar a banda</button>
+    </div>
+  </section>
+
+  <div class="ribbons" data-ribbons>
+    <div class="ribbon r-rose" aria-hidden="true"><div class="rb-track"><span>Ao vivo</span><span>✺</span><span>Na rua</span><span>✺</span><span>Festivais</span><span>✺</span><span>Salas</span><span>✺</span><span>Festas privadas</span><span>✺</span><span>Ao vivo</span><span>✺</span><span>Na rua</span><span>✺</span><span>Festivais</span><span>✺</span><span>Salas</span><span>✺</span><span>Festas privadas</span><span>✺</span></div></div>
+    <div class="ribbon r-ink" aria-hidden="true"><div class="rb-track"><span>Temporada 26/27</span><span>●</span><span>Datas demo</span><span>●</span><span>Temporada 26/27</span><span>●</span><span>Datas demo</span><span>●</span><span>Temporada 26/27</span><span>●</span><span>Datas demo</span><span>●</span><span>Temporada 26/27</span><span>●</span><span>Datas demo</span><span>●</span></div></div>
+    <button class="rb-pause" type="button" aria-pressed="false" data-rb-pause>Parar faixas</button>
+  </div>
+
+  <section class="agenda" id="agenda" data-cal>
+    <div class="ag-head">
+      <h2 class="h-sec" data-stretch-scroll>Agenda</h2>
+      <div class="ag-controls">
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" data-cal-view="list" aria-pressed="true">Cartazes</button>
+          <button type="button" data-cal-view="month" aria-pressed="false">Mês</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar por tipo">
+          <button type="button" data-cal-filter="todos" aria-pressed="true">Tudo</button>
+          <button type="button" data-cal-filter="rua" aria-pressed="false">Rua</button>
+          <button type="button" data-cal-filter="festival" aria-pressed="false">Festivais</button>
+          <button type="button" data-cal-filter="clube" aria-pressed="false">Salas</button>
+        </div>
+        <p class="ag-note">Datas demo · <span data-cal-count aria-live="polite"></span></p>
+      </div>
+    </div>
+    <ol class="wall" data-cal-list></ol>
+    <div class="month" data-cal-month hidden>
+      <div class="m-head">
+        <button type="button" class="m-nav" data-cal-prev aria-label="Mês anterior">←</button>
+        <h3 data-cal-title aria-live="polite"></h3>
+        <button type="button" class="m-nav" data-cal-next aria-label="Mês seguinte">→</button>
+      </div>
+      <div class="m-body">
+        <div class="cal-grid" data-cal-grid></div>
+        <div class="m-detail" data-cal-detail aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="video" id="video">
+    <h2 class="h-sec h-sec-sm" data-stretch-scroll>Vídeos</h2>
+    <div class="vid-layout">
+      <div class="vid duo duo-rose" data-video data-reveal>
+        <img src="../assets/photos/samba-rua-2000.webp" width="2000" height="1330" alt="Bloco de rua com percussão e público (fotografia ilustrativa)." loading="lazy">
+        <button class="vid-play" type="button" data-video-play aria-expanded="false"><span aria-hidden="true">▶</span> Ver “Na rua, ao fim da tarde”</button>
+        <div data-video-note hidden tabindex="-1"><strong>Protótipo</strong><span>Aqui abre o vídeo da banda. Nada carrega antes do clique.</span></div>
+        <p class="vid-credit">Foto ilustrativa · Chico Lisboa · CC BY-SA 4.0</p>
+      </div>
+      <ul class="vid-list" role="tablist" aria-label="Escolher vídeo">
+        <li role="presentation"><button role="tab" type="button" aria-selected="true" data-vid="samba-rua" data-title="Na rua, ao fim da tarde"><b>01</b> Na rua, ao fim da tarde <small>6:12</small></button></li>
+        <li role="presentation"><button role="tab" type="button" aria-selected="false" tabindex="-1" data-vid="band-stage-violet" data-title="Concerto completo · Sala Trópico"><b>02</b> Concerto completo · Sala Trópico <small>52:40</small></button></li>
+        <li role="presentation"><button role="tab" type="button" aria-selected="false" tabindex="-1" data-vid="conga-sand" data-title="Ensaio na praia"><b>03</b> Ensaio na praia <small>3:05</small></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="music" id="musica">
+    <h2 class="h-sec h-sec-sm" data-stretch-scroll>Música</h2>
+    <p class="music-note">EP demo “Lente Azul”. Passe o rato pelas faixas.</p>
+    <ol class="setlist" data-tracks>
+      <li><button type="button" data-track aria-pressed="false"><span class="sl-name">Sol na lente</span><span class="sl-len">3:41</span></button></li>
+      <li><button type="button" data-track aria-pressed="false"><span class="sl-name">Conga rosa</span><span class="sl-len">4:02</span></button></li>
+      <li><button type="button" data-track aria-pressed="false"><span class="sl-name">Vê-se melhor</span><span class="sl-len">3:18</span></button></li>
+      <li><button type="button" data-track aria-pressed="false"><span class="sl-name">Maré alta</span><span class="sl-len">5:10</span></button></li>
+    </ol>
+  </section>
+
+  <section class="hire" id="contratar">
+    <div class="hire-copy">
+      <h2 class="hire-title"><span data-stretch-scroll>Contrate</span> <span data-stretch-scroll>a festa.</span></h2>
+      <p>Escolha um fim de semana livre e conte-nos o resto. A banda responde por email.</p>
+    </div>
+    <div class="weekends" data-weekends aria-label="Próximos sábados (disponibilidade demo)"></div>
+    <div class="formats">
+      <article class="fmt duo-card" data-reveal>
+        <figure class="duo duo-rose"><img src="../assets/photos/stage-lights-1000.webp" width="1000" height="667" alt="" loading="lazy"></figure>
+        <h3>Palco</h3><p>Festivais e grandes recintos. Concerto completo.</p>
+        <button type="button" class="btn btn-sm" data-book-open data-book-tipo="Festival">Pedir para festival</button>
+      </article>
+      <article class="fmt duo-card" data-reveal style="--d:.1s">
+        <figure class="duo duo-ink"><img src="../assets/photos/samba-rua-1000.webp" width="1000" height="665" alt="" loading="lazy"></figure>
+        <h3>Rua</h3><p>Festas populares, cortejos e arraiais.</p>
+        <button type="button" class="btn btn-sm" data-book-open data-book-tipo="Festa popular">Pedir para festa</button>
+      </article>
+      <article class="fmt duo-card" data-reveal style="--d:.2s">
+        <figure class="duo duo-leaf"><img src="../assets/photos/dusk-leap-1000.webp" width="1000" height="656" alt="" loading="lazy"></figure>
+        <h3>Privado</h3><p>Casamentos e eventos de empresa.</p>
+        <button type="button" class="btn btn-sm" data-book-open data-book-tipo="Casamento">Pedir para evento</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt="Óculos Escuros"></picture>
+  <div class="foot-cols">
+    <div><h3>Contactos</h3><p>Booking e imprensa: a confirmar pela banda.<br><a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram @axeoculosescuros</a></p></div>
+    <div><h3>Fotografias ilustrativas</h3><p>Não são a banda. Cores alteradas por CSS (duotone).</p><ul class="credits-list" data-credits></ul></div>
+  </div>
+  <p class="foot-proto">Conceito 06 · Lambe-Lambe · protótipo de design. Datas, faixas e vídeos são fictícios.</p>
+</footer>
+
+<dialog class="bk-dialog" id="booking" aria-labelledby="bk-title">
+  <div class="bk-head">
+    <h2 id="bk-title">Pedido de data</h2>
+    <button type="button" class="bk-close" data-book-close aria-label="Fechar pedido">Fechar ✕</button>
+  </div>
+  <div class="bk-main" data-booking-mount></div>
+</dialog>
+
+<script src="../assets/round2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · Bastidores (Holofote 10)</title>
+<meta name="description" content="Protótipo de homepage: agenda mensal com dias livres e pedido de data da banda Óculos Escuros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/round2.css">
+<link rel="stylesheet" href="../assets/holofote-family.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#agenda">Saltar para a agenda</a>
+
+<header class="nav" data-nav>
+  <a class="nav-logo" href="#topo" aria-label="Óculos Escuros, início">
+    <picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt=""></picture>
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a class="nav-link" href="#agenda">Agenda</a></li>
+      <li><a class="nav-link" href="#em-palco">Em palco</a></li>
+      <li><a class="nav-link" href="#ao-vivo">Ao vivo</a></li>
+      <li><a class="nav-link" href="#musica">Música</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="#reservar">Reservar data</a>
+</header>
+
+<main>
+  <section class="wing" id="topo">
+    <div class="wing-copy">
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span> Agenda aberta · 2026/27</p>
+      <h1 class="wing-title">
+        <span class="wl"><span>A data</span></span>
+        <span class="wl wl-acc"><span>é sua.</span></span>
+      </h1>
+      <p class="wing-lede">Concertos em sala, festivais e festas privadas. Veja onde a banda vai estar e escolha um dia livre para a sua festa.</p>
+      <div class="sat" aria-labelledby="sat-label">
+        <p class="sat-label" id="sat-label">Sábados livres <span>(demo)</span></p>
+        <ul class="sat-list" data-sat role="list"></ul>
+      </div>
+      <a class="wing-next" href="#agenda">
+        <span class="wn-l">Próximo concerto</span>
+        <span class="wn-d">14 nov</span>
+        <span class="wn-p">Lisboa · Cais do Som</span>
+        <span class="wn-a" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <figure class="wing-photo">
+      <img class="wp-main" src="../assets/photos/band-stage-violet-2000.webp" width="2000" height="1331" alt="Banda vista do fundo do palco: guitarrista de costas para a luz violeta (fotografia ilustrativa)." fetchpriority="high">
+      <span class="wp-slit" aria-hidden="true"></span>
+      <img class="wp-inset" src="../assets/photos/bongo-hands-1000.webp" width="1000" height="667" alt="Mãos a tocar bongós (fotografia ilustrativa)." loading="lazy">
+      <figcaption class="wp-cap">Vista dos bastidores · foto ilustrativa, não é a banda · Shixart1985 e Julio César Velásquez Mejía</figcaption>
+    </figure>
+  </section>
+
+  <section class="datebook" id="agenda" data-cal aria-labelledby="db-title">
+    <header class="db-head">
+      <h2 class="db-title" id="db-title" data-reveal>Agenda</h2>
+      <p class="db-note" data-reveal style="--d:.1s">Os concertos aparecem com foto. Os outros dias estão livres (demo): escolha um e o pedido ao lado fica preenchido.</p>
+    </header>
+    <div class="db-grid">
+      <div class="db-cal">
+        <div class="db-bar">
+          <div class="seg" role="group" aria-label="Vista">
+            <button type="button" data-cal-view="month" aria-pressed="true">Mês</button>
+            <button type="button" data-cal-view="list" aria-pressed="false">Lista</button>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar concertos por tipo">
+            <button type="button" data-cal-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-cal-filter="clube" aria-pressed="false">Salas</button>
+            <button type="button" data-cal-filter="festival" aria-pressed="false">Festivais</button>
+            <button type="button" data-cal-filter="rua" aria-pressed="false">Rua</button>
+          </div>
+          <span class="cal-count" data-cal-count aria-live="polite"></span>
+        </div>
+        <div class="month" data-cal-month>
+          <div class="month-head">
+            <h3 data-cal-title aria-live="polite"></h3>
+            <button type="button" class="m-nav" data-cal-prev aria-label="Mês anterior">←</button>
+            <button type="button" class="m-nav" data-cal-next aria-label="Mês seguinte">→</button>
+          </div>
+          <ul class="legend" role="list">
+            <li><i class="lg-gig"></i>Concerto</li>
+            <li><i class="lg-free"></i>Livre · pedir</li>
+            <li><i class="lg-pre"></i>Pré-reservado</li>
+            <li><i class="lg-we"></i>Sexta e sábado</li>
+          </ul>
+          <div class="cal-grid" data-cal-grid></div>
+          <div class="day-detail" data-cal-detail aria-live="polite"></div>
+        </div>
+        <ol class="db-list" data-cal-list hidden></ol>
+      </div>
+
+      <aside class="db-book" id="reservar" aria-labelledby="book-title">
+        <p class="eyebrow">Pedido de data</p>
+        <h2 class="book-title" id="book-title">Reserve o seu dia</h2>
+        <div class="picked" data-picked aria-live="polite"></div>
+        <div class="book-form" data-booking-mount></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="crew" id="em-palco" aria-labelledby="crew-title">
+    <div class="crew-copy">
+      <p class="eyebrow">Em palco</p>
+      <h2 class="crew-title" id="crew-title" data-reveal>Do lado de cá<br>da luz.</h2>
+      <p data-reveal style="--d:.1s">A formação, os nomes e a história entram aqui, escritos pela banda. Até lá, estas fotografias ilustrativas mostram a escala e o tipo de imagem que o layout pede: retrato em palco, plano aberto e pormenor das mãos.</p>
+      <p class="crew-tbc" data-reveal style="--d:.2s">Formação · cidade · estilo: <strong>a confirmar pela banda</strong></p>
+    </div>
+    <div class="crew-photos">
+      <figure class="cp cp-a" data-reveal><img src="../assets/photos/guitarist-blue-1000.webp" width="1000" height="667" alt="Guitarrista de cabelo comprido sob luz azul (fotografia ilustrativa)." loading="lazy"></figure>
+      <figure class="cp cp-b" data-reveal style="--d:.12s"><img src="../assets/photos/band-festival-evening-1000.webp" width="1000" height="665" alt="Banda completa num palco exterior ao fim da tarde (fotografia ilustrativa)." loading="lazy"></figure>
+      <figure class="cp cp-c" data-reveal style="--d:.24s"><img src="../assets/photos/conga-hand-1000.webp" width="1000" height="667" alt="Mão sobre a pele de uma conga (fotografia ilustrativa)." loading="lazy"></figure>
+    </div>
+    <p class="photo-tag">Fotos ilustrativas · Shixart1985 (CC BY 2.0) · Daniele Febei (CC BY-SA 2.0)</p>
+  </section>
+
+  <section class="live" id="ao-vivo" aria-labelledby="live-title">
+    <div class="live-list">
+      <p class="eyebrow">Ao vivo</p>
+      <h2 class="live-title" id="live-title" data-reveal>Sessões</h2>
+      <ul class="takes" role="list">
+        <li><button type="button" class="take" data-clip="hands-backlit" data-title="Ensaio aberto" data-meta="12 min" aria-pressed="true"><strong>Ensaio aberto</strong><small>12 min</small></button></li>
+        <li><button type="button" class="take" data-clip="samba-rua" data-title="Na rua, ao fim da tarde" data-meta="6 min" aria-pressed="false"><strong>Na rua, ao fim da tarde</strong><small>6 min</small></button></li>
+        <li><button type="button" class="take" data-clip="phone-lights" data-title="Concerto completo" data-meta="48 min" aria-pressed="false"><strong>Concerto completo</strong><small>48 min</small></button></li>
+      </ul>
+      <p class="muted live-note">O vídeo só carrega quando alguém carrega no play.</p>
+    </div>
+    <div class="player" data-video data-reveal>
+      <img src="../assets/photos/hands-backlit-2000.webp" width="2000" height="1220" alt="Público de mãos no ar em contraluz (fotografia ilustrativa)." loading="lazy">
+      <button class="play" type="button" data-video-play aria-expanded="false"><span class="play-ico" aria-hidden="true"></span><span><strong>Ensaio aberto</strong><small>12 min · demo</small></span></button>
+      <div data-video-note hidden tabindex="-1"><strong>Protótipo</strong><span>Aqui abre o vídeo do YouTube da banda (modo sem cookies).</span></div>
+    </div>
+  </section>
+
+  <section class="music" id="musica" aria-labelledby="rel-title">
+    <div class="rel-cover" data-reveal>
+      <img src="../assets/photos/conga-sand-1000.webp" width="1000" height="667" alt="" loading="lazy">
+      <span class="rel-cover-t">Lente<br>Azul</span>
+    </div>
+    <div class="rel-copy">
+      <p class="eyebrow">EP · demo</p>
+      <h2 class="rel-title" id="rel-title">Lente Azul</h2>
+      <ol class="trk" data-tracks>
+        <li><button type="button" data-track aria-pressed="false"><span class="t-n">1</span><span class="t-name">Sol na lente</span><span class="t-len">3:41</span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="t-n">2</span><span class="t-name">Conga rosa</span><span class="t-len">4:02</span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="t-n">3</span><span class="t-name">Vê-se melhor</span><span class="t-len">3:18</span></button></li>
+        <li><button type="button" data-track aria-pressed="false"><span class="t-n">4</span><span class="t-name">Maré alta</span><span class="t-len">5:10</span></button></li>
+      </ol>
+      <p class="stream">Ouvir em <a href="#musica">Spotify</a> · <a href="#musica">Apple Music</a> · <a href="#musica">YouTube</a> <span class="muted">(links demo)</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contactos">
+  <div class="foot-cta">
+    <p class="foot-big">Tem uma festa<br>marcada?</p>
+    <a class="btn btn-sun" href="#reservar">Escolher o dia</a>
+  </div>
+  <div class="foot-info">
+    <picture><source srcset="../assets/logo-320.webp" type="image/webp"><img src="../assets/logo-320.png" width="320" height="268" alt="Óculos Escuros"></picture>
+    <dl class="contacts">
+      <div><dt>Booking</dt><dd>email a confirmar pela banda</dd></div>
+      <div><dt>Imprensa</dt><dd>email a confirmar pela banda</dd></div>
+      <div><dt>Redes</dt><dd><a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram @axeoculosescuros</a></dd></div>
+    </dl>
+    <details class="credits">
+      <summary>Fotografias ilustrativas (não são a banda) · créditos e licenças</summary>
+      <ul class="credits-list" data-credits></ul>
+    </details>
+    <p class="foot-proto">Holofote 10 · Bastidores · protótipo de design. Datas, disponibilidade, faixas e vídeos são fictícios.</p>
+  </div>
+</footer>
+
+<script src="../assets/round2.js"></script>
+<script src="../assets/holofote-family.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

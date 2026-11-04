@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros — Conceito 2: Sol a Pino</title>
+<meta name="description" content="Protótipo de design: manifesto tipográfico em laranja de meio-dia para a banda Óculos Escuros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="proto-bar" role="note">Protótipo · Conceito 2 de 4 · datas, faixas e vídeo são de demonstração · <a href="../index.html">ver todos</a></div>
+
+<header class="top wrap">
+  <a class="top__word" href="#inicio">óculos escuros</a>
+  <nav aria-label="Principal">
+    <a href="#datas">datas</a><a href="#musica">música</a><a href="#contratar">contratar</a>
+  </nav>
+  <button class="cursor-toggle" type="button" aria-pressed="false" data-cursor-toggle>Cursor de óculos</button>
+</header>
+
+<main id="conteudo">
+  <section class="manifesto wrap" id="inicio" aria-labelledby="m-title">
+    <h1 id="m-title" class="manifesto__lines">
+      <span class="l l1">A festa</span>
+      <span class="l l2">vê-se melhor</span>
+      <span class="l l3">de <span class="sr-only">Óculos Escuros</span><picture class="inline-logo"><source srcset="../assets/logo-640.webp" type="image/webp"><img src="../assets/logo-640.png" width="640" height="535" alt=""></picture></span>
+      <span class="l l4">postos.</span>
+    </h1>
+    <div class="manifesto__aside">
+      <p>congas, calor e refrões para cantar alto.<br>da praça ao palco, ao sol de meio-dia.</p>
+      <a class="btn" href="#datas">Ver próximas datas ↓</a>
+    </div>
+  </section>
+
+  <div class="sunline" aria-hidden="true"><span>sol a pino ☀ sol a pino ☀ sol a pino ☀ sol a pino ☀ sol a pino ☀ sol a pino ☀ sol a pino ☀ sol a pino ☀</span></div>
+
+  <section class="dates wrap" id="datas" aria-labelledby="d-title">
+    <header class="sec-head">
+      <h2 id="d-title">Datas</h2>
+      <p class="note">Todas as datas desta página são fictícias.</p>
+    </header>
+    <ul class="date-list">
+      <li class="date">
+        <p class="date__d"><b>06</b> fev 2027 · sáb</p>
+        <div class="date__info"><h3>Bloco da Ribeira</h3><p>Porto</p></div>
+        <div class="date__act"><button type="button" data-ics data-date="2027-02-06" data-title="Bloco da Ribeira" data-place="Porto">+ calendário</button><span class="soon">Entrada livre</span></div>
+      </li>
+      <li class="date">
+        <p class="date__d"><b>12</b> jun 2027 · sáb</p>
+        <div class="date__info"><h3>Arraial do Largo</h3><p>Lisboa</p></div>
+        <div class="date__act"><button type="button" data-ics data-date="2027-06-12" data-title="Arraial do Largo" data-place="Lisboa">+ calendário</button><span class="soon">Bilhetes em breve</span></div>
+      </li>
+      <li class="date">
+        <p class="date__d"><b>25</b> jun 2027 · sex</p>
+        <div class="date__info"><h3>Festa da Vila</h3><p>Setúbal</p></div>
+        <div class="date__act"><button type="button" data-ics data-date="2027-06-25" data-title="Festa da Vila" data-place="Setúbal">+ calendário</button><span class="soon">Entrada livre</span></div>
+      </li>
+      <li class="date" data-extra hidden>
+        <p class="date__d"><b>10</b> jul 2027 · sáb</p>
+        <div class="date__info"><h3>Praia Fluvial Fest</h3><p>Coimbra</p></div>
+        <div class="date__act"><button type="button" data-ics data-date="2027-07-10" data-title="Praia Fluvial Fest" data-place="Coimbra">+ calendário</button><span class="soon">Bilhetes em breve</span></div>
+      </li>
+      <li class="date" data-extra hidden>
+        <p class="date__d"><b>07</b> ago 2027 · sáb</p>
+        <div class="date__info"><h3>Noite de Verão</h3><p>Faro</p></div>
+        <div class="date__act"><button type="button" data-ics data-date="2027-08-07" data-title="Noite de Verão" data-place="Faro">+ calendário</button><span class="soon">Bilhetes em breve</span></div>
+      </li>
+    </ul>
+    <button class="more" type="button" aria-expanded="false" data-more>Mostrar mais 2 datas</button>
+  </section>
+
+  <section class="music" id="musica" aria-labelledby="mu-title">
+    <div class="wrap music__grid">
+      <div class="feature">
+        <p class="kicker">Faixa em destaque · demo</p>
+        <h2 id="mu-title" class="feature__title">Sol na<br>Lente</h2>
+        <div class="wave" aria-hidden="true"></div>
+        <p class="note">Áudio ainda não ligado. No site final: player do Spotify carregado só depois de aceitares.</p>
+        <ul class="platforms" aria-label="Plataformas (a configurar)">
+          <li><span>Spotify</span></li><li><span>Apple Music</span></li><li><span>YouTube</span></li>
+        </ul>
+      </div>
+      <div class="vid">
+        <p class="kicker">Ao vivo</p>
+        <button class="vid__btn" type="button" data-video aria-pressed="false"><span aria-hidden="true">▶</span> Ver concerto <span class="tag">demo</span></button>
+        <p class="note" data-video-note aria-live="polite">Nada carrega até carregares em ver.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hire" id="contratar" aria-labelledby="h-title">
+    <div class="wrap">
+      <h2 id="h-title">Contratar</h2>
+      <form class="madlib" data-booking>
+        <p>
+          Olá, chamo-me
+          <label class="sr-only" for="c2-nome">O teu nome</label><input id="c2-nome" name="nome" autocomplete="name" placeholder="o teu nome" required>
+          e quero os Óculos Escuros
+          <label class="sr-only" for="c2-tipo">Tipo de evento</label>
+          <select id="c2-tipo" name="tipo" required>
+            <option value="">num evento…</option><option>num arraial</option><option>num festival</option><option>num casamento</option><option>numa festa de empresa</option><option>noutra ocasião</option>
+          </select>
+          no dia
+          <label class="sr-only" for="c2-data">Data do evento</label><input id="c2-data" name="data" type="date" required>
+          em
+          <label class="sr-only" for="c2-local">Localidade</label><input id="c2-local" name="local" placeholder="localidade" required>.
+          Respondam-me para
+          <label class="sr-only" for="c2-email">O teu email</label><input id="c2-email" name="email" type="email" autocomplete="email" placeholder="email" required>.
+        </p>
+        <button class="btn btn--sun" type="submit">Pedir proposta</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="foot__ig" href="https://www.instagram.com/axeoculosescuros/" rel="noopener"><span class="foot__label">Segue no Instagram</span>@axeoculosescuros</a>
+  <p class="wrap foot__small">© <span data-year></span> Óculos Escuros · Protótipo de design. Datas, faixas e vídeo são fictícios.</p>
+</footer>
+
+<div class="shades-cursor" aria-hidden="true" hidden>
+  <svg viewBox="0 0 64 24" width="64" height="24"><path d="M2 3h60v5h-3c-1 10-4 14-12 14s-11-5-12-12h-6c-1 7-4 12-12 12S6 18 5 8H2z" fill="#1b3fd8" stroke="#2a0e05" stroke-width="2"/></svg>
+</div>
+
+<script src="../assets/shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

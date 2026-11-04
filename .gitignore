@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js / build
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# local env (secrets) — only .env.example is tracked
+.env
+.env*.local
+
+# local SQLite database and Payload uploads
+/data/
+*.db
+*.db-shm
+*.db-wal
+/media
+/backups/
+
+# tests
+/coverage
+/.tmp-test/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

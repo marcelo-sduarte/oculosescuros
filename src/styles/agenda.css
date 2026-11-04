@@ -1,0 +1,59 @@
+/* Ribalta (Holofote 09) · agenda: quadro da temporada, lista por mês e vista de mês. */
+/* ---------- Agenda: quadro da temporada, centrado, agrupado por mês ---------- */
+.board { position: relative; padding: clamp(4.5rem, 10vw, 8rem) var(--pad); max-width: 1240px; margin-inline: auto; }
+.board-head { text-align: center; display: grid; justify-items: center; }
+.board-title { margin: 0; font: 900 clamp(4rem, 12vw, 9.5rem)/.8 var(--display); text-transform: uppercase; }
+.board-note { margin: 1rem 0 0; max-width: 46ch; color: var(--muted); }
+.board-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem 1.2rem; margin: 2.4rem 0 1.4rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.mo { display: flex; align-items: center; gap: 1rem; padding: 2.2rem 0 .8rem; font: 500 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--rose); }
+.mo::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.mo:first-child { padding-top: .6rem; }
+.row { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: 1.3rem 1.2rem; border-radius: 16px; overflow: hidden; isolation: isolate; animation: row-in .6s var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes row-in { from { opacity: 0; transform: translateY(14px); } }
+.row + .row { margin-top: 2px; }
+.row-ph { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease), opacity .3s; }
+.row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7, 10, 31, .92) 0, rgba(7, 10, 31, .7) 45%, rgba(7, 10, 31, .88)); opacity: 0; transition: opacity .4s; }
+.row::after { content: ""; position: absolute; inset: auto 1.2rem 0; height: 1px; background: var(--line); }
+.row:hover .row-ph, .row:focus-within .row-ph { opacity: 1; clip-path: inset(0 0 0 0); }
+.row:hover::before, .row:focus-within::before { opacity: 1; }
+.row-date { font: 800 3.2rem/.8 var(--display); color: var(--paper); }
+.row-date small { display: block; font: 500 .62rem/1.4 var(--mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-top: .45rem; }
+.row-city { font: 900 clamp(2rem, 4.4vw, 3.4rem)/.9 var(--display); text-transform: uppercase; transition: color .25s; }
+.row:hover .row-city, .row:focus-within .row-city { color: var(--sun); }
+.row-venue { color: var(--muted); }
+.row-venue b { display: block; color: var(--paper); font-weight: 600; }
+.row .gig-act { justify-content: flex-end; }
+
+.month { padding-top: 1rem; }
+.month-head { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.2rem; }
+.month-head h3 { margin: 0; font: 800 2.4rem/1 var(--display); text-transform: uppercase; min-width: 11ch; text-align: center; }
+.month-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 2rem; align-items: start; }
+.month .cal-grid { --cal-gap: 3px; --cal-h: 5rem; }
+.month .cal-day { background: rgba(255, 255, 255, .03); }
+.month .cal-day.has-gig { background: var(--ink-2); border: 1px solid rgba(255, 194, 26, .5); transition: background .2s, transform .2s; }
+.month .cal-day.has-gig .cal-n { color: var(--sun); font-weight: 500; }
+.month .cal-day.has-gig:hover, .month .cal-day[aria-pressed="true"] { background: var(--sun); color: var(--sun-fg); transform: translateY(-2px); }
+.month .cal-day[aria-pressed="true"] .cal-n, .month .cal-day.has-gig:hover .cal-n { color: var(--sun-fg); }
+.month-detail { border-radius: 18px; overflow: hidden; background: var(--ink-2); min-height: 14rem; }
+.md-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0; animation: hf-fade .5s ease forwards; }
+.md-body { padding: 1.2rem 1.3rem 1.4rem; }
+.md-body h4 { margin: .3rem 0 .2rem; font: 800 2rem/.95 var(--display); text-transform: uppercase; }
+.md-body p { margin: 0 0 1rem; color: var(--muted); }
+.month-detail .cal-empty { padding: 1.4rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .row { grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem 1rem; padding-inline: .4rem; }
+  .row-venue { grid-column: 2; }
+  .row .gig-act { grid-column: 1 / -1; justify-content: flex-start; }
+  .row::after { inset-inline: .4rem; }
+  .month-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .row-date { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-ph { transition: none; }
+  .md-img { opacity: 1; }
+}
+.board-empty { margin: 2.4rem auto 0; text-align: center; }

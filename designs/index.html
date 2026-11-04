@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óculos Escuros · estudo de design (variações Holofote, ronda 2, ronda 1)</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: #0b0f1c; color: #f2efe6; font: 400 1rem/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #ffc21a; outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; padding: 2rem 0 4rem; }
+  header { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  header img { width: 150px; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
+  h2 { margin: 2.5rem 0 1rem; font-size: 1.3rem; }
+  header p, .lead { margin: .3rem 0 0; color: #a9a6b8; max-width: 66ch; }
+  .r2 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .r2 a { position: relative; display: grid; grid-template-rows: 220px auto; height: 100%; border-radius: 18px; overflow: hidden; text-decoration: none; background: #151a2c; border: 1px solid #262c44; transition: transform .25s, border-color .25s; }
+  .r2 a:hover { transform: translateY(-4px); border-color: #4a5276; }
+  .shot { position: relative; overflow: hidden; }
+  .shot img.bg { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .r2 a:hover .shot img.bg { transform: scale(1.05); }
+  .shot .mark { position: absolute; right: 12px; bottom: 10px; width: 96px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  .shot .nm { position: absolute; left: 14px; bottom: 12px; font-weight: 900; font-size: 1.9rem; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+  .s05 img.bg { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2) brightness(.55); } .s05 .nm { color: #ffc21a; font-family: "Arial Narrow", sans-serif; font-stretch: condensed; }
+  .s06 { background: #ff5c9a; } .s06 img.bg { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; } .s06 .nm { color: #14206e; text-shadow: none; background: #ffd23f; padding: .2rem .4rem; }
+  .s07 img.bg { filter: none; } .s07::after { content: ""; position: absolute; inset: 0 0 45% 0; background: #1238c9; mix-blend-mode: color; } .s07 .nm { color: #fff; }
+  .s08 .nm { color: #ffe2cf; font-family: Georgia, serif; font-style: italic; text-transform: none; font-weight: 400; font-size: 2.2rem; }
+  .body { padding: 1rem 1.1rem 1.2rem; }
+  .body p { margin: 0 0 .5rem; color: #c9c6d6; }
+  .body small { color: #8e8aa3; }
+  .rec { display: inline-block; margin-left: .4rem; padding: .15rem .5rem; border-radius: 99px; background: #ffc21a; color: #0b0f1c; font-size: .7rem; font-weight: 800; vertical-align: middle; text-transform: uppercase; letter-spacing: .06em; }
+  .r1 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+  .r1 a { display: block; padding: .9rem 1rem; border-radius: 12px; border: 1px solid #262c44; text-decoration: none; background: #121626; }
+  .r1 a:hover { border-color: #4a5276; }
+  .r1 b { display: block; }
+  .r1 small { color: #8e8aa3; }
+  .more { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .more a { padding: .7rem 1rem; border-radius: 10px; border: 1px solid #262c44; text-decoration: none; font-weight: 600; }
+  .note { margin-top: 2rem; font-size: .85rem; color: #8e8aa3; }
+  .r3 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .r3 a { position: relative; display: grid; grid-template-rows: 260px auto; height: 100%; border-radius: 18px; overflow: hidden; text-decoration: none; background: #151a2c; border: 1px solid #262c44; transition: transform .25s, border-color .25s; }
+  .r3 a:hover { transform: translateY(-4px); border-color: #ffc21a; }
+  .r3 .shot img.bg { filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2.2) brightness(.42); }
+  .r3 a:hover .shot img.bg { filter: none; }
+  .r3 .shot img.bg { transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .8s; }
+  .r3 .nm { font-family: "Arial Narrow", sans-serif; font-stretch: condensed; color: #f4f1e8; z-index: 1; }
+  .r3 .mark { z-index: 1; }
+  .r3 .nm small { display: block; font: 600 .7rem/1.2 ui-monospace, monospace; letter-spacing: .12em; color: #ffc21a; margin-bottom: .3rem; text-shadow: none; }
+  .s09::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 168deg at 30% -10%, transparent 0, rgba(255,230,170,.28) 4deg 16deg, transparent 20deg), conic-gradient(from 176deg at 70% -10%, transparent 0, rgba(255,230,170,.22) 4deg 16deg, transparent 20deg); pointer-events: none; }
+  .s10 { background: #070a1f; } .s10 img.bg { clip-path: inset(0 0 0 42%); }
+  .s11 { background: #000; } .s11 img.bg { clip-path: inset(14% 0 14% 0); }
+  .base { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 14px; border: 1px dashed #4a5276; text-decoration: none; }
+  .base:hover { border-color: #ffc21a; }
+  .base img { width: 120px; height: 64px; object-fit: cover; border-radius: 8px; filter: grayscale(1) sepia(1) hue-rotate(190deg) saturate(2) brightness(.55); }
+  .base b { display: block; }
+  .base small { color: #a9a6b8; }
+  .pick { display: inline-block; margin-left: .4rem; padding: .15rem .5rem; border-radius: 99px; background: #ff3f8e; color: #fff; font-size: .7rem; font-weight: 800; vertical-align: middle; text-transform: uppercase; letter-spacing: .06em; }
+  .decision { margin: 0 0 1.4rem; padding: .9rem 1.1rem; border-radius: 14px; border: 1px solid #ffc21a; background: rgba(255,194,26,.08); }
+  .decision code { font-size: .9em; }
+  @media (max-width: 900px) { .r3 { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .r2, .r1 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <picture><source srcset="assets/logo-320.webp" type="image/webp"><img src="assets/logo-320.png" width="320" height="268" alt="Óculos Escuros"></picture>
+    <div>
+      <h1>Variações Holofote · 09–11</h1>
+      <p>O Holofote (05) foi o preferido. Aqui estão três composições novas da mesma família: azul-noite, fotografia de concerto, tipografia condensada, amarelo para agir e rosa para "ao vivo". Mudam o herói, a hierarquia, a agenda e a forma de pedir uma data. As fotos são ilustrativas (Wikimedia Commons, com créditos) e não mostram a banda. Datas, faixas, vídeos e disponibilidade são de demonstração.</p>
+    </div>
+  </header>
+
+  <p class="decision"><b>Decisão (29 out 2026):</b> o cliente escolheu o <a href="09-holofote-ribalta/index.html">09 · Ribalta</a>. O site real em Next.js + Payload CMS está na raiz do projeto e segue este protótipo (ver <code>README.md</code> na raiz). Os outros conceitos ficam aqui como histórico.</p>
+
+  <ul class="r3">
+    <li><a href="09-holofote-ribalta/index.html"><span class="shot s09"><img class="bg" src="assets/photos/stage-lights-1000.webp" alt=""><span class="nm"><small>09</small>Ribalta</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Palco panorâmico e simétrico: três focos varrem a foto e revelam a cor; o nome acende ao centro; coluna lateral com as próximas datas. Agenda agrupada por mês e verificador de data antes do pedido.<span class="pick">escolhida</span></p><small>Pedido em modal · lista por mês + vista mensal</small></span></a></li>
+    <li><a href="10-holofote-bastidores/index.html"><span class="shot s10"><img class="bg" src="assets/photos/band-stage-violet-1000.webp" alt=""><span class="nm"><small>10</small>Bastidores</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Ecrã assimétrico: texto na coxia, foto do palco que abre como uma fresta de luz. "A data é sua": o calendário mensal é o seletor do pedido, que vive na página.</p><small>Pedido na página · calendário com dias livres</small></span></a></li>
+    <li><a href="11-holofote-plano-sequencia/index.html"><span class="shot s11"><img class="bg" src="assets/photos/guitarist-blue-1000.webp" alt=""><span class="nm"><small>11</small>Plano-Sequência</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Abertura em letterbox com 4 fotos e legendas, rota da temporada desenhada sobre o Atlântico, sessão com três câmaras e créditos finais.</p><small>Pedido na página · rota + lista + mês</small></span></a></li>
+  </ul>
+
+  <a class="base" href="05-holofote/index.html"><img src="assets/photos/stage-lights-1000.webp" alt=""><span><b>05 · Holofote original (base aprovada)</b><small>Foco de luz que segue o cursor, lista de datas com foto, modal de pedido. As variações 09–11 partem daqui.</small></span></a>
+
+  <nav class="more" aria-label="Documentação das variações Holofote">
+    <a href="comparison-holofote.html">Comparação visual (09–11 + 05)</a>
+    <a href="HOLOFOTE-VARIATIONS.md">HOLOFOTE-VARIATIONS.md: plano, diferenças, Payload, créditos</a>
+    <a href="https://www.instagram.com/axeoculosescuros/" rel="noopener">Instagram @axeoculosescuros</a>
+  </nav>
+
+  <h2>Ronda 2 (05 escolhido)</h2>
+  <p class="lead">Quatro homepages guiadas por fotografia de concerto. O 05 Holofote foi o escolhido e deu origem às variações acima.</p>
+  <ul class="r2">
+    <li><a href="05-holofote/index.html"><span class="shot s05"><img class="bg" src="assets/photos/stage-lights-1000.webp" alt=""><span class="nm">Holofote</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Palco noturno a toda a largura; um foco de luz revela a cor da foto. Lista de datas com foto que segue o cursor.<span class="rec">escolhido</span></p><small>Ref.: Tame Impala, Arctic Monkeys</small></span></a></li>
+    <li><a href="06-lambe-lambe/index.html"><span class="shot s06"><img class="bg" src="assets/photos/band-festival-evening-1000.webp" alt=""><span class="nm">Lambe-Lambe</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Cartaz de rua: papel amarelo, fotos em duotone, nome que estica. Agenda como parede de cartazes.</p><small>Ref.: Gorillaz, Tank and the Bangas</small></span></a></li>
+    <li><a href="07-lente-azul/index.html"><span class="shot s07"><img class="bg" src="assets/photos/guitarist-blue-1000.webp" alt=""><span class="nm">Lente Azul</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Ecrã dividido com coluna azul fixa; cada foto “tira os óculos” ao passar o meio do ecrã. Pedido de data na página.</p><small>Ref.: Parcels, Vulfpeck</small></span></a></li>
+    <li><a href="08-temporada/index.html"><span class="shot s08"><img class="bg" src="assets/photos/stadium-sunset-1000.webp" alt=""><span class="nm">Temporada</span><img class="mark" src="assets/logo-320.webp" alt=""></span><span class="body"><p>Vídeo ao vivo no herói, próximas datas com “Eu vou”, rolo de fotos guiado pelo scroll e barra fixa com bilhetes.</p><small>Ref.: Ivete Sangalo, Snarky Puppy</small></span></a></li>
+  </ul>
+
+  <nav class="more" aria-label="Documentação da ronda 2">
+    <a href="comparison-round-2.html">Comparação visual (ronda 2)</a>
+    <a href="ROUND-2.md">ROUND-2.md: brief, tokens, referências, créditos</a>
+  </nav>
+
+  <h2>Ronda 1 (não aprovada, guardada para referência)</h2>
+  <p class="lead">A primeira ronda foi rejeitada por parecer pouco profissional: navegação em forma de trio e congas, manifesto laranja, cartões em forma de óculos e um painel de contratação verde.</p>
+  <ul class="r1">
+    <li><a href="01-trio-eletrico/index.html"><b>01 Trio Elétrico</b><small>Ref.: BaianaSystem</small></a></li>
+    <li><a href="02-sol-a-pino/index.html"><b>02 Sol a Pino</b><small>Ref.: Bomba Estéreo</small></a></li>
+    <li><a href="03-lente/index.html"><b>03 Lente</b><small>Ref.: Khruangbin</small></a></li>
+    <li><a href="04-contratar/index.html"><b>04 Contratar</b><small>Ref.: Olodum, Capitão Fausto</small></a></li>
+  </ul>
+  <nav class="more" aria-label="Documentação da ronda 1">
+    <a href="comparison.html">Comparação visual (ronda 1)</a>
+    <a href="README.md">README: ronda 1 e proposta Payload</a>
+  </nav>
+  <p class="note">Abra os ficheiros diretamente no navegador; não é preciso servidor. As fontes vêm do Google Fonts e do Fontshare quando há rede.</p>
+</main>
+</body>
+</html>

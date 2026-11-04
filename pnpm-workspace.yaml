@@ -1,0 +1,9 @@
+# Only these packages may run install scripts (native binaries).
+allowBuilds:
+  sharp: true
+  esbuild: true
+  unrs-resolver: true
+
+# Security patch for a transitive dependency of Payload's admin (monaco-editor pins 3.4.15).
+overrides:
+  dompurify: 3.4.17

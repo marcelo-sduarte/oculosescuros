@@ -1,0 +1,13 @@
+{
+  "scheduledTaskId": "scheduled-task:231a965a-4e83-490e-85f3-d12de75d952d",
+  "resetAt": "2026-10-29T17:30:00+00:00",
+  "timezone": "Europe/Lisbon",
+  "resumeAt": "2026-10-29T17:32:00+00:00",
+  "threadId": "thread:delegated-task:command%3Amcp%3Aa048bdf9-9dd9-4fe8-b4ea-542a2fa08f33%3Adelegate-task%3A21aa0d97-26f3-47cb-85e3-d4d06658721b",
+  "provider": "claudeAgent",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "reason": "5-hour usage limit; exact reset from provider notice",
+  "status": "completed",
+  "scheduleEnabled": false
+}
