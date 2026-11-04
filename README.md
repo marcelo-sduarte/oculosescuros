@@ -157,7 +157,7 @@ The approved choice is recorded in `designs/index.html` (a "escolhida" tag and a
 
 ## Known limitations
 
-- **Staging storage.** SQLite and `media/` use persistent local mounts on the staging server. Daily local backups are configured by the staging deployment; off-server backups and a git repository are not configured. See [staging operations](deploy/STAGING.md).
+- **Staging storage.** SQLite and `media/` use persistent local mounts on the staging server. Daily local backups are configured by the staging deployment; off-server backups are not configured. Code lives in git (`git@github.com:GuuhBoss/oculosescuros.git`, branch `main`); the database and `media/` are git-ignored, so they are only in those local backups. See [staging operations](deploy/STAGING.md).
 - **No email adapter.** Payload writes its own emails (password reset) to the server console, and its startup logs say so.
 - **Node version.** Node 24.22.2 was installed with nvm for this project. Your default nvm alias still points to 22.15.0, which is too old for Payload 3.92, so run `nvm use` in this folder.
 - **Schema changes** need `pnpm payload migrate:create`, then `pnpm migrate`, `pnpm generate:types` and `pnpm generate:importmap`.
