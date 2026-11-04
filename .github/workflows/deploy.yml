@@ -1,0 +1,39 @@
+name: Check and deploy staging
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  # Self-hosted runner on 192.168.1.60 (label oculos-staging). See deploy/STAGING.md.
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, oculos-staging]
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    environment:
+      name: staging
+      url: https://oculos.rscoder.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo -n /usr/local/sbin/oculos-deploy "$GITHUB_WORKSPACE" "$GITHUB_SHA"

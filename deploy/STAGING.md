@@ -31,7 +31,15 @@ sudo nginx -t
 
 After the valid certificate is installed, enable the orange cloud and use Full (strict) for this hostname. Preserve the zone's existing encryption configuration for other apps. Do not enable blanket caching on admin or API responses. DNS is managed by the user.
 
-## Update
+## Automatic deploy (CI/CD)
+
+Every push to `main` runs `.github/workflows/deploy.yml`. The `check` job (GitHub-hosted) runs `pnpm typecheck` and `pnpm test`; pull requests stop there. If it passes, the `deploy` job runs on the self-hosted runner `oculos-staging` on this server (`~/actions-runner`, systemd unit `actions.runner.GuuhBoss-oculosescuros.oculos-staging.service`, runs as `guuhboss`) and calls `sudo -n /usr/local/sbin/oculos-deploy <checkout> <sha>`.
+
+`oculos-deploy` (source: `deploy/oculos-deploy.sh`, installed root:root 755) rsyncs the checkout into `/home/guuhboss/oculos-staging` without touching `.env`, `data/`, `media/` or `backups/`, tags the current image `oculos-staging:prev`, builds, takes a backup, migrates, and runs `up -d --wait`. If the new container is unhealthy it starts `:prev` again and the job fails (migrations are not rolled back). The deployed commit is written to `.deployed-sha`. The only passwordless sudo is `/etc/sudoers.d/oculos-deploy`: `guuhboss ALL=(root) NOPASSWD: /usr/local/sbin/oculos-deploy`.
+
+Changing `deploy/oculos-deploy.sh` in git does not update the installed copy; reinstall it by hand with `sudo install -o root -g root -m 755 deploy/oculos-deploy.sh /usr/local/sbin/oculos-deploy`. Re-run a deploy from the Actions tab (`workflow_dispatch`). Runner logs: `journalctl -u actions.runner.GuuhBoss-oculosescuros.oculos-staging -n 100`.
+
+## Manual update
 
 Sync source only; preserve `.env`, `data/`, `media/`, and `backups/`. Keep a copy/tag of the current image before rebuilding. Take a backup before schema changes.
 
