@@ -41,7 +41,7 @@ describe('seedBand', () => {
     expect(d.videos).toEqual([])
     expect(d.release?.title).toBe('Viver é diferente de estar Vivo')
     expect(d.release?.tracks).toHaveLength(8)
-    expect(d.members.map((m) => m.name)).toContain('Thays Fiorin')
+    expect(d.members.map((m) => m.name)).toContain('Thais Rosaf')
     expect(d.members.filter((m) => m.group === 'tecnica')).toHaveLength(2)
     expect(d.site.demoNotices).toBe(false)
     expect(d.site.bookingPhone).toBe('+351 927 408 400')
