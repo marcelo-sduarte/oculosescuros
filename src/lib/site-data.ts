@@ -15,7 +15,7 @@ export async function getHomeData(now = new Date()): Promise<HomeData> {
   // (published documents only, no editor-only fields).
   const common = { overrideAccess: false, depth: 1 } as const
 
-  const [site, concerts, holds, releases, videos] = await Promise.all([
+  const [site, concerts, holds, releases, videos, members] = await Promise.all([
     payload.findGlobal({ slug: 'site', ...common }),
     payload.find({ collection: 'concerts', ...common, where: { date: { greater_than_equal: from } }, sort: 'date', limit: 200 }),
     payload.find({
@@ -29,6 +29,7 @@ export async function getHomeData(now = new Date()): Promise<HomeData> {
     }),
     payload.find({ collection: 'releases', ...common, sort: '-releaseDate', limit: 1 }),
     payload.find({ collection: 'videos', ...common, sort: 'order', limit: 3 }),
+    payload.find({ collection: 'members', ...common, sort: 'order', limit: 50 }),
   ])
 
   return buildHomeData({
@@ -38,5 +39,6 @@ export async function getHomeData(now = new Date()): Promise<HomeData> {
     holds: holds.docs,
     release: releases.docs[0] ?? null,
     videos: videos.docs,
+    members: members.docs,
   })
 }

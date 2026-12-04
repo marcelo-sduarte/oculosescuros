@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 import { Availability } from './collections/Availability'
 import { Concerts } from './collections/Concerts'
 import { Media } from './collections/Media'
+import { Members } from './collections/Members'
 import { Releases } from './collections/Releases'
 import { Users } from './collections/Users'
 import { Videos } from './collections/Videos'
@@ -26,7 +27,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Óculos Escuros' },
   },
   i18n: { supportedLanguages: { pt, en }, fallbackLanguage: 'pt' },
-  collections: [Concerts, Availability, Releases, Videos, Media, Users],
+  collections: [Concerts, Availability, Releases, Videos, Members, Media, Users],
   globals: [Site],
   secret: process.env.PAYLOAD_SECRET || '',
   graphQL: { disable: true },

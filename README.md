@@ -27,7 +27,7 @@ corepack enable         # provides pnpm 11
 pnpm install
 pnpm setup              # 1) creates .env with a random PAYLOAD_SECRET (never printed, never overwritten)
                         # 2) applies the migrations (creates data/oculos-escuros.db)
-                        # 3) seeds the demo content once
+                        # 3) loads the band's real content (pnpm seed:band)
 pnpm dev                # http://localhost:3000  ·  admin: http://localhost:3000/admin
 ```
 
@@ -103,6 +103,12 @@ How the homepage uses it:
 - **Empty states.** No concerts: "Ainda não há datas anunciadas", with the first social link. No videos or release: a short "em breve" message. No photo: the section renders without it.
 - **Demo labels** come from data: each item's `demo` flag adds "demo" next to it, and the Site switch "Mostrar avisos de demonstração" controls "Livre (demo)", the booking notes and the footer notice.
 
+## Real band content (`pnpm seed:band`)
+
+`src/seed/band-data.ts` holds the band's real content: the 9 members (7 musicians and 2 sound technicians, in the **Integrantes** collection and the "A banda" section), the band's own photos (`public/band/photos`, from the band's folder), the Pré-Carnaval 2027 concert (9 Jan 2027, 21h, Casa do Artista Amador, Louro, Vila Nova de Famalicão), the album of original songs (8 tracks) and the Spotify and Instagram links.
+
+`pnpm seed:band` is safe to run more than once and never overwrites what was edited in `/admin`. On a database that already has the demo (such as staging), it also takes the demo off the public site: demo concerts, releases and videos go back to draft, demo reserved days are deleted, illustrative Site photos are replaced, and "Mostrar avisos de demonstração" is turned off. `pnpm seed:missing` can bring the demo records back if ever needed.
+
 ## Demo content and limits
 
 `pnpm seed` loads the prototype's demo data (`src/seed/demo-data.ts`): 8 concerts (Lisboa, Porto, Madrid, Salvador, Coimbra, Recife, Salvador, Faro, from Nov 2026 to Mar 2027), 4 reserved days, the EP "Lente Azul" (4 tracks, platform names without links), 3 video sessions without YouTube IDs, 11 illustrative photos, and the Site texts. Everything is flagged `demo`.
@@ -157,7 +163,7 @@ The approved choice is recorded in `designs/index.html` (a "escolhida" tag and a
 
 ## Known limitations
 
-- **Staging storage.** SQLite and `media/` use persistent local mounts on the staging server. Daily local backups are configured by the staging deployment; off-server backups are not configured. Code lives in git (`git@github.com:GuuhBoss/oculosescuros.git`, branch `main`); the database and `media/` are git-ignored, so they are only in those local backups. See [staging operations](deploy/STAGING.md).
+- **Staging storage.** SQLite and `media/` use persistent local mounts on the staging server. Daily local backups are configured by the staging deployment; off-server backups are not configured. Code lives in git (`https://github.com/marcelo-sduarte/oculosescuros`, branch `main`); the database and `media/` are git-ignored, so they are only in those local backups. See [staging operations](deploy/STAGING.md).
 - **No email adapter.** Payload writes its own emails (password reset) to the server console, and its startup logs say so.
 - **Node version.** Node 24.22.2 was installed with nvm for this project. Your default nvm alias still points to 22.15.0, which is too old for Payload 3.92, so run `nvm use` in this folder.
 - **Schema changes** need `pnpm payload migrate:create`, then `pnpm migrate`, `pnpm generate:types` and `pnpm generate:importmap`.

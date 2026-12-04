@@ -28,7 +28,9 @@ export function GigActions({ gig, bandName }: { gig: Gig; bandName: string }) {
             Bilhetes
           </a>
         ) : (
-          <button type="button" className="act act-sun" onClick={() => toast('Demonstração: aqui abre a bilheteira do promotor.')}>
+          <button type="button" className="act act-sun" onClick={() =>
+              toast(gig.demo ? 'Demonstração: aqui abre a bilheteira do promotor.' : 'Bilhetes com a banda: fale connosco pelo Instagram.')
+            }>
             Bilhetes
           </button>
         )
