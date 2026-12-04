@@ -46,7 +46,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/axeoculosescuros/'
 /** Original songs recorded for the album (GravacaoAlbum, FX01–FX08). */
 export const bandRelease = {
   key: 'album-autorais',
-  title: 'Óculos Escuros',
+  title: 'Viver é diferente de estar Vivo',
   kind: 'Álbum' as const,
   cover: 'foto-oficial' as BandPhotoKey,
   tracks: [
