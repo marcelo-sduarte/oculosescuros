@@ -18,6 +18,8 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
     "seed:missing": "cross-env SEED_MISSING=1 NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
     "seed:band": "cross-env SEED_BAND=1 NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
+    "seed:first": "cross-env SEED_FIRST=1 NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
+    "vercel-build": "pnpm migrate && pnpm seed:first && pnpm build",
     "setup": "node scripts/setup-env.mjs && pnpm migrate && pnpm seed:band",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
@@ -27,6 +29,7 @@
   "dependencies": {
     "@payloadcms/db-sqlite": "3.92.1",
     "@payloadcms/next": "3.92.1",
+    "@payloadcms/storage-vercel-blob": "3.92.1",
     "@payloadcms/translations": "3.92.1",
     "@payloadcms/ui": "3.92.1",
     "cross-env": "10.1.0",

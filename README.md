@@ -2,7 +2,7 @@
 
 The first local build of the band site. The homepage uses the approved **Ribalta (Holofote 09)** design from `designs/09-holofote-ribalta/`. Its content (concerts, reserved days, music, videos, photos and site texts) is edited in Payload CMS at `/admin`.
 
-Staging deployment configuration and operations are documented in [deploy/STAGING.md](deploy/STAGING.md). The site sends no email, payments, ticketing or newsletter. The booking form and the availability check are clearly labelled demos (see [Demo limits](#demo-content-and-limits)).
+Hosting on Vercel (Turso + Vercel Blob) is documented in [deploy/VERCEL.md](deploy/VERCEL.md). The older home-server staging setup is in [deploy/STAGING.md](deploy/STAGING.md). The site sends no email, payments, ticketing or newsletter. The booking form and the availability check are clearly labelled demos (see [Demo limits](#demo-content-and-limits)).
 
 ## Stack and versions
 
