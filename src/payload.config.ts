@@ -18,6 +18,19 @@ import { Site } from './globals/Site'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
+
+/**
+ * DATABASE_URL, or TURSO_DATABASE_URL as created by the Turso integration on Vercel.
+ * Locally it falls back to a SQLite file; on Vercel there is no writable disk, so a missing URL fails clearly.
+ */
+function databaseUrl(): string {
+  const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL
+  if (url) return url
+  if (process.env.VERCEL) {
+    throw new Error('Falta DATABASE_URL (ou TURSO_DATABASE_URL) com o endereço libsql:// da base Turso nas variáveis da Vercel.')
+  }
+  return 'file:./data/oculos-escuros.db'
+}
 const dirname = path.dirname(filename)
 
 export default buildConfig({
@@ -35,7 +48,7 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: sqliteAdapter({
     // Local file by default. On Vercel: a Turso (libSQL) URL, libsql://…, plus DATABASE_AUTH_TOKEN.
-    client: { url: process.env.DATABASE_URL || 'file:./data/oculos-escuros.db', authToken: process.env.DATABASE_AUTH_TOKEN || undefined },
+    client: { url: databaseUrl(), authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined },
     // Schema changes go through migrations (src/migrations), in development too.
     push: false,
     migrationDir: path.resolve(dirname, 'migrations'),
