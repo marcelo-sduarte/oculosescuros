@@ -659,6 +659,10 @@ export interface Site {
    */
   bookingEmail?: string | null;
   pressEmail?: string | null;
+  /**
+   * Com indicativo do país. O pedido de data pode ser enviado por WhatsApp para este número.
+   */
+  bookingPhone?: string | null;
   socials?:
     | {
         label: string;
@@ -697,6 +701,7 @@ export interface SiteSelect<T extends boolean = true> {
   bookingImage?: T;
   bookingEmail?: T;
   pressEmail?: T;
+  bookingPhone?: T;
   socials?:
     | T
     | {

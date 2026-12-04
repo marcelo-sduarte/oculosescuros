@@ -118,6 +118,7 @@ How the homepage uses it:
 - **To go live with real content:** unpublish or delete the demo items (or turn off their `demo` flag once real), then turn off "Mostrar avisos de demonstração".
 
 Interactions that stay demos:
+- **Booking by WhatsApp.** With a booking phone set in Site (`bookingPhone`, seeded as +351 927 408 400), the last step offers "Enviar por WhatsApp": a `wa.me` link that opens a chat with the band with the request filled in. The footer shows the number as a `tel:` link. As with email, the site itself sends nothing.
 - **Booking dialog (3 steps).** It validates the form and shows a summary, and **sends nothing**. Without a booking email it says "Pedido preparado, não enviado." When a booking email is set in Site, the last step offers "Enviar por email", which opens the visitor's own email app with the request filled in (`mailto:`). It is still not sent by the site. Wiring a real backend (Payload email adapter, a form collection, spam protection) is future work.
 - **Availability check.** It compares a day against the published concerts and reserved days. It is not a real calendar sync.
 - **Tickets.** With no ticket link, "Bilhetes" shows a demo toast. With a link, it opens the promoter's page.

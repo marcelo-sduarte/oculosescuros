@@ -76,6 +76,7 @@ export type SiteSettings = {
   bookingIntro: string | null
   bookingImage: Photo | null
   bookingEmail: string | null
+  bookingPhone: string | null
   pressEmail: string | null
   socials: { label: string; url: string }[]
   demoNotices: boolean

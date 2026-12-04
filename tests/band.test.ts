@@ -44,6 +44,7 @@ describe('seedBand', () => {
     expect(d.members.map((m) => m.name)).toContain('Thays Fiorin')
     expect(d.members.filter((m) => m.group === 'tecnica')).toHaveLength(2)
     expect(d.site.demoNotices).toBe(false)
+    expect(d.site.bookingPhone).toBe('+351 927 408 400')
     expect(d.site.heroImage?.tag ?? null).toBeNull()
     expect(d.credits.some((c) => c.illustrative)).toBe(false)
     expect(d.site.socials.map((s) => s.label)).toEqual(['Instagram @axeoculosescuros', 'Spotify'])

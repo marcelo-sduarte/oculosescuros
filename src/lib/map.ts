@@ -105,6 +105,7 @@ export function mapSite(s: Partial<Site>): SiteSettings {
     bookingIntro: str(s.bookingIntro),
     bookingImage: mapPhoto(s.bookingImage),
     bookingEmail: str(s.bookingEmail),
+    bookingPhone: str(s.bookingPhone),
     pressEmail: str(s.pressEmail),
     socials: (s.socials ?? []).filter((x) => str(x.url)).map((x) => ({ label: x.label, url: x.url })),
     demoNotices: s.demoNotices !== false,

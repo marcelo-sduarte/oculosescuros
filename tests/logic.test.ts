@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { clampMonth, filterGigs, groupByMonth, monthCells, monthRange, shiftMonth, upcoming } from '@/lib/agenda'
 import { checkDate, dateHint, defaultCheckDay } from '@/lib/availability'
-import { bookingMailto, emptyDraft, firstInvalid, summaryRows, validateStep } from '@/lib/booking'
+import { bookingMailto, bookingWhatsApp, emptyDraft, firstInvalid, summaryRows, telHref, validateStep } from '@/lib/booking'
 import { dayInZone, fmt, isISODay } from '@/lib/dates'
 import { gigICS } from '@/lib/ics'
 import { bookingWindow } from '@/lib/map'
@@ -114,6 +114,15 @@ describe('booking form', () => {
     const href = bookingMailto('booking@banda.pt', d, 'Óculos Escuros')
     expect(href.startsWith('mailto:booking%40banda.pt?subject=')).toBe(true)
     expect(decodeURIComponent(href)).toContain('Local: Quinta, Évora')
+  })
+  it('builds a WhatsApp link and a tel: link from a formatted number', () => {
+    const d = { ...emptyDraft(), tipo: 'Casamento', data: '2026-11-28', cidade: 'Évora', nome: 'Ana', email: 'ana@exemplo.pt', rgpd: true }
+    const href = bookingWhatsApp('+351 927 408 400', d, 'Óculos Escuros')
+    expect(href.startsWith('https://wa.me/351927408400?text=')).toBe(true)
+    const text = decodeURIComponent(href.split('text=')[1])
+    expect(text).toContain('Pedido de data para Óculos Escuros')
+    expect(text).toContain('Evento: Casamento')
+    expect(telHref('+351 927 408 400')).toBe('tel:+351927408400')
   })
 })
 

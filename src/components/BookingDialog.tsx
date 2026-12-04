@@ -11,6 +11,7 @@ import {
   type BookingDraft,
   type BookingErrors,
   bookingMailto,
+  bookingWhatsApp,
   emptyDraft,
   firstInvalid,
   STEP_LABELS,
@@ -147,6 +148,9 @@ export function BookingDialog({ ref, site, gigs, holds, window: win }: Props) {
     ) : null
 
   const email = site.bookingEmail
+  const phone = site.bookingPhone
+  const canSend = Boolean(email || phone)
+  const via = [phone ? '“Enviar por WhatsApp”' : '', email ? '“Enviar por email”' : ''].filter(Boolean).join(' ou ')
   const fieldsetProps = (i: number) => ({ hidden: step !== i, className: step === i ? 'is-current' : undefined })
 
   return (
@@ -293,22 +297,22 @@ export function BookingDialog({ ref, site, gigs, holds, window: win }: Props) {
                   </div>
                 </fieldset>
                 <p className="bk-proto">
-                  {email
-                    ? 'Este site não envia o pedido: no fim, pode abri-lo na sua aplicação de email.'
+                  {canSend
+                    ? `Este site não envia o pedido: no fim, pode abri-lo ${phone ? 'no WhatsApp' : ''}${phone && email ? ' ou ' : ''}${email ? 'na sua aplicação de email' : ''}.`
                     : 'Demonstração: nada sai do seu navegador.'}
                 </p>
               </form>
             </>
           ) : (
             <div className="bk-success" role="status">
-              <p className="bk-eyebrow">{email ? 'Resumo' : 'Simulação'}</p>
+              <p className="bk-eyebrow">{canSend ? 'Resumo' : 'Simulação'}</p>
               <h3 ref={successHeading} tabIndex={-1}>
-                {email ? 'Falta só enviar.' : 'Pedido preparado, não enviado.'}
+                {canSend ? 'Falta só enviar.' : 'Pedido preparado, não enviado.'}
               </h3>
               <p>
-                {email
-                  ? `“Enviar por email” abre a sua aplicação de email com este resumo, dirigido a ${email}. O pedido só segue quando o enviar de lá.`
-                  : 'A banda ainda não indicou um email de booking e este site não envia pedidos. Nada foi enviado.'}
+                {canSend
+                  ? `${via} abre a conversa com este resumo, dirigido à banda${phone ? ` (${phone})` : ''}. O pedido só segue quando o enviar de lá.`
+                  : 'A banda ainda não indicou um contacto de booking e este site não envia pedidos. Nada foi enviado.'}
               </p>
               <dl className="bk-summary">
                 {summaryRows(draft).map(([k, v]) => (
@@ -319,8 +323,13 @@ export function BookingDialog({ ref, site, gigs, holds, window: win }: Props) {
                 ))}
               </dl>
               <div className="bk-actions">
+                {phone ? (
+                  <a className="bk-btn" href={bookingWhatsApp(phone, draft, site.bandName)} target="_blank" rel="noopener noreferrer">
+                    Enviar por WhatsApp
+                  </a>
+                ) : null}
                 {email ? (
-                  <a className="bk-btn" href={bookingMailto(email, draft, site.bandName)}>
+                  <a className={`bk-btn${phone ? ' bk-ghost' : ''}`} href={bookingMailto(email, draft, site.bandName)}>
                     Enviar por email
                   </a>
                 ) : null}
