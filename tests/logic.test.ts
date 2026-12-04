@@ -149,3 +149,18 @@ describe('spotify', () => {
     expect(spotifyEmbedUrl(null)).toBeNull()
   })
 })
+
+describe('two-step login (payload-totp)', async () => {
+  const { isEditor, canScan, totpDone } = await import('@/access')
+  it('only counts an account with an authenticator once its code was entered', () => {
+    const admin = { role: 'admin', hasTotp: true, _strategy: 'local-jwt' }
+    expect(totpDone(admin)).toBe(false)
+    expect(isEditor(admin)).toBe(false)
+    expect(canScan(admin)).toBe(false)
+    expect(isEditor({ ...admin, _strategy: 'totp' })).toBe(true)
+    expect(isEditor({ role: 'admin', hasTotp: false, _strategy: 'local-jwt' })).toBe(true)
+    expect(isEditor({ role: 'portaria', _strategy: 'totp', hasTotp: true })).toBe(false)
+    expect(canScan({ role: 'portaria' })).toBe(true)
+    expect(canScan(null)).toBe(false)
+  })
+})

@@ -23,6 +23,8 @@ export const Users: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
+    // Lifting a password or code lockout is for editors only.
+    unlock: authenticated,
   },
   hooks: {
     beforeChange: [
