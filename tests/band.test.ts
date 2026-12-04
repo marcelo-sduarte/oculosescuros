@@ -39,7 +39,7 @@ describe('seedBand', () => {
     expect(d.gigs.map((g) => [g.date, g.city])).toEqual([['2027-01-09', 'Vila Nova de Famalicão']])
     expect(d.holds).toEqual([])
     expect(d.videos).toEqual([])
-    expect(d.release?.title).toBe('Óculos Escuros')
+    expect(d.release?.title).toBe('Viver é diferente de estar Vivo')
     expect(d.release?.tracks).toHaveLength(8)
     expect(d.members.map((m) => m.name)).toContain('Thays Fiorin')
     expect(d.members.filter((m) => m.group === 'tecnica')).toHaveLength(2)

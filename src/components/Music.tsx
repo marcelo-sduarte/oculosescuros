@@ -78,13 +78,16 @@ export function Music({ release }: { release: Release | null }) {
       {release.cover ? (
         <Reveal className="rel-cover">
           <img src={release.cover.src} width={release.cover.width ?? undefined} height={release.cover.height ?? undefined} alt="" loading="lazy" />
-          <span className="rel-cover-t">
-            {words.map((w, i) => (
-              <Fragment key={i}>
-                {i > 0 ? <br /> : null}
-                {w}
-              </Fragment>
-            ))}
+          {/* Short titles stack one word per line; long ones wrap naturally in a smaller size. */}
+          <span className={`rel-cover-t${words.length > 3 ? ' is-long' : ''}`}>
+            {words.length > 3
+              ? release.title
+              : words.map((w, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? <br /> : null}
+                    {w}
+                  </Fragment>
+                ))}
           </span>
         </Reveal>
       ) : null}
