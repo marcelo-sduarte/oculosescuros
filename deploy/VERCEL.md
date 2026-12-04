@@ -8,8 +8,8 @@ The site runs on Vercel with a Turso database (SQLite in the cloud, same migrati
 2. **Storage › Create › Blob** in the project. This adds `BLOB_READ_WRITE_TOKEN`.
 3. **Turso database**: in the Vercel Marketplace (Storage › Turso) or at turso.tech, create a database and copy its URL (`libsql://…turso.io`) and a token.
 4. **Settings › Environment Variables** (Production and Preview):
-   - `DATABASE_URL` = the `libsql://…` URL
-   - `DATABASE_AUTH_TOKEN` = the Turso token
+   - `DATABASE_URL` = the `libsql://…` URL (or `TURSO_DATABASE_URL`, as the Turso integration names it)
+   - `DATABASE_AUTH_TOKEN` = the Turso token (or `TURSO_AUTH_TOKEN`)
    - `PAYLOAD_SECRET` = a long random string (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
    - `NEXT_PUBLIC_SERVER_URL` = the site address, e.g. `https://oculos-escuros.vercel.app`
    - `ENABLE_EXPERIMENTAL_COREPACK` = `1` (uses the pnpm version pinned in `package.json`)
