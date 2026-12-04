@@ -36,9 +36,9 @@ async function findBySeedKey(payload: Payload, collection: CollectionSlug, seedK
   return res.docs[0] as { id: number } | undefined
 }
 
-/** True when the collection has documents the seed did not create. */
+/** True when the collection has real (non-demo) documents: the band's own or from `pnpm seed:band`. */
 async function hasOwnContent(payload: Payload, collection: CollectionSlug) {
-  const res = await payload.count({ collection, where: { seedKey: { exists: false } } })
+  const res = await payload.count({ collection, where: { demo: { not_equals: true } } })
   return res.totalDocs > 0
 }
 

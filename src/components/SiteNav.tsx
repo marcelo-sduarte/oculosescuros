@@ -8,6 +8,7 @@ const LEFT = [
   { href: '#ao-vivo', label: 'Ao vivo' },
 ]
 const RIGHT = [
+  { href: '#banda', label: 'A banda' },
   { href: '#musica', label: 'Música' },
   { href: '#contratar', label: 'Contratar' },
 ]

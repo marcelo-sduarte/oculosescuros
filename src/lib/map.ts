@@ -1,8 +1,8 @@
 /** Maps Payload documents to the plain view model. Only whitelisted fields reach the browser. */
-import type { Availability, Concert, Media, Release as ReleaseDoc, Site, Video as VideoDoc } from '../payload-types'
+import type { Availability, Concert, Media, Member as MemberDoc, Release as ReleaseDoc, Site, Video as VideoDoc } from '../payload-types'
 import { GIG_TYPES, TICKET_STATUS, type GigType, type TicketStatus } from './constants'
 import { addDays, dayInZone, isISODay } from './dates'
-import type { BookingWindow, Credit, Gig, Hold, HomeData, Photo, Release, SiteSettings, Video } from './types'
+import type { BookingWindow, Credit, Gig, Hold, HomeData, Member, Photo, Release, SiteSettings, Video } from './types'
 
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null)
 
@@ -83,6 +83,14 @@ export function mapVideo(v: VideoDoc): Video {
   }
 }
 
+export const mapMember = (m: MemberDoc): Member => ({
+  id: String(m.id),
+  name: m.name,
+  role: m.role,
+  group: m.group === 'tecnica' ? 'tecnica' : 'banda',
+  photo: mapPhoto(m.photo),
+})
+
 export function mapSite(s: Partial<Site>): SiteSettings {
   return {
     bandName: str(s.bandName) ?? 'Óculos Escuros',
@@ -122,6 +130,7 @@ export function buildHomeData(input: {
   holds: Pick<Availability, 'date' | 'state'>[]
   release: ReleaseDoc | null
   videos: VideoDoc[]
+  members?: MemberDoc[]
 }): HomeData {
   const site = mapSite(input.site)
   const gigs = input.concerts
@@ -131,11 +140,13 @@ export function buildHomeData(input: {
   const holds = input.holds.map(mapHold).filter((h): h is Hold => h !== null && h.date >= input.today)
   const release = input.release ? mapRelease(input.release) : null
   const videos = input.videos.map(mapVideo).filter((v) => v.thumbnail)
+  const members = (input.members ?? []).map(mapMember)
   const credits = collectCredits([
     site.heroImage,
     ...gigs.map((g) => g.photo),
     ...videos.map((v) => v.thumbnail),
     release?.cover,
+    ...members.map((m) => m.photo),
     site.hireImage,
     site.bookingImage,
   ])
@@ -147,6 +158,7 @@ export function buildHomeData(input: {
     window: bookingWindow(input.today, input.site.bookingWindowEnd),
     release,
     videos,
+    members,
     credits,
   }
 }

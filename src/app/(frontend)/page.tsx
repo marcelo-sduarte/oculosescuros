@@ -1,6 +1,7 @@
 import { connection } from 'next/server'
 
 import { Agenda } from '@/components/Agenda'
+import { Band } from '@/components/Band'
 import { Hire } from '@/components/Hire'
 import { LiveScreen } from '@/components/LiveScreen'
 import { Music } from '@/components/Music'
@@ -14,7 +15,7 @@ import { getHomeData } from '@/lib/site-data'
 export default async function HomePage() {
   // Render per request: content is edited in the CMS and "upcoming" depends on today's date.
   await connection()
-  const { site, gigs, holds, window: bookingWindow, release, videos, credits, today } = await getHomeData()
+  const { site, gigs, holds, window: bookingWindow, release, videos, members, credits, today } = await getHomeData()
 
   return (
     <SiteUIProvider site={site} gigs={gigs} holds={holds} window={bookingWindow}>
@@ -35,6 +36,7 @@ export default async function HomePage() {
           emptyLink={site.socials[0] ?? null}
         />
         <LiveScreen videos={videos} note={site.videoNote} />
+        <Band members={members} />
         <Music release={release} />
         <Hire site={site} gigs={gigs} holds={holds} window={bookingWindow} />
       </main>

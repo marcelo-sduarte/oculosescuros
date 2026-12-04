@@ -59,6 +59,8 @@ export type Video = {
   demo: boolean
 }
 
+export type Member = { id: string; name: string; role: string; group: 'banda' | 'tecnica'; photo: Photo | null }
+
 export type BookingFormat = { title: string; description: string | null; eventType: string | null }
 
 export type SiteSettings = {
@@ -90,5 +92,6 @@ export type HomeData = {
   window: BookingWindow
   release: Release | null
   videos: Video[]
+  members: Member[]
   credits: Credit[]
 }
