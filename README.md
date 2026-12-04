@@ -169,3 +169,11 @@ The approved choice is recorded in `designs/index.html` (a "escolhida" tag and a
 - **Node version.** Node 24.22.2 was installed with nvm for this project. Your default nvm alias still points to 22.15.0, which is too old for Payload 3.92, so run `nvm use` in this folder.
 - **Schema changes** need `pnpm payload migrate:create`, then `pnpm migrate`, `pnpm generate:types` and `pnpm generate:importmap`.
 - **Admin language.** The admin interface is available in Portuguese and English, and the field labels are in Portuguese.
+
+## Portaria: leitor de QR dos ingressos (`/portaria`)
+
+- Página para a porta do concerto: abre a câmara do telemóvel, lê o QR do ingresso e diz se pode entrar.
+- Precisa de login. Contas em `/admin` → Utilizadores, com o perfil **Portaria** (só lê ingressos, não entra no `/admin`) ou **Administração** (edita o site e exporta as entradas em CSV).
+- As entradas ficam na base de dados do site: vários telemóveis podem ler ao mesmo tempo e cada ingresso só entra uma vez. Precisa de internet na porta.
+- Os 150 ingressos de 9 jan 2027 entram pela migração `20261204_183424_portaria_tickets` (só os SHA-256 dos QR, a partir de `src/data/ingressos-2027-01-09.json`; os códigos secretos não estão no repositório).
+- Para anular uma entrada lida por engano: `/admin` → Ingressos → apagar "Entrada às".

@@ -2,6 +2,7 @@ import * as migration_20261029_214922_initial from './20261029_214922_initial';
 import * as migration_20261204_170150_members from './20261204_170150_members';
 import * as migration_20261204_171619_booking_phone from './20261204_171619_booking_phone';
 import * as migration_20261204_182000_hero_lede from './20261204_182000_hero_lede';
+import * as migration_20261204_183424_portaria_tickets from './20261204_183424_portaria_tickets';
 
 export const migrations = [
   {
@@ -17,11 +18,16 @@ export const migrations = [
   {
     up: migration_20261204_171619_booking_phone.up,
     down: migration_20261204_171619_booking_phone.down,
-    name: '20261204_171619_booking_phone'
+    name: '20261204_171619_booking_phone',
   },
   {
     up: migration_20261204_182000_hero_lede.up,
     down: migration_20261204_182000_hero_lede.down,
-    name: '20261204_182000_hero_lede'
+    name: '20261204_182000_hero_lede',
+  },
+  {
+    up: migration_20261204_183424_portaria_tickets.up,
+    down: migration_20261204_183424_portaria_tickets.down,
+    name: '20261204_183424_portaria_tickets'
   },
 ];
