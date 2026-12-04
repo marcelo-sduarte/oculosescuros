@@ -10,6 +10,7 @@
 .rel-cover:hover img { filter: none; }
 .rel-cover::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 170deg at 50% -20%, transparent 0deg, rgba(255, 220, 140, .22) 5deg, rgba(255, 220, 140, .22) 15deg, transparent 20deg); mix-blend-mode: screen; pointer-events: none; }
 .rel-cover-t { position: absolute; right: 1.2rem; bottom: 1rem; text-align: right; font: 900 clamp(3rem, 7vw, 5.5rem)/.82 var(--display); text-transform: uppercase; color: var(--sun); }
+.rel-cover-t.is-long { left: 1.2rem; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: .9; text-wrap: balance; }
 .stream-demo { color: var(--paper); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) {
   .music { grid-template-columns: 1fr; }
