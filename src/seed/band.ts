@@ -20,6 +20,9 @@ import { demoSite } from './demo-data'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 export const BAND_PHOTO_DIR = path.resolve(dirname, '../../public/band/photos')
 
+/** The band's first opening line (Dec 2026), replaced by bandSite.heroLede where nobody edited it. */
+export const PREVIOUS_HERO_LEDE = 'Axé, pagode baiano e muito Carnaval. Uma banda de brasileiros em Portugal que leva a festa de Salvador para o palco.'
+
 export type BandSeedReport = { created: Record<string, number>; unpublished: Record<string, number>; siteFieldsSet: string[] }
 
 const isEmpty = (v: unknown) => v == null || v === '' || (Array.isArray(v) && v.length === 0)
@@ -95,7 +98,7 @@ export async function seedBand(payload: Payload): Promise<BandSeedReport> {
   if (illustrative(site.heroImage)) mark('heroImage', photoId[bandSite.heroImage])
   if (illustrative(site.hireImage)) mark('hireImage', photoId[bandSite.hireImage])
   if (illustrative(site.bookingImage)) mark('bookingImage', photoId[bandSite.bookingImage])
-  if (isEmpty(site.heroLede) || site.heroLede === demoSite.heroLede) mark('heroLede', bandSite.heroLede)
+  if (isEmpty(site.heroLede) || site.heroLede === demoSite.heroLede || site.heroLede === PREVIOUS_HERO_LEDE) mark('heroLede', bandSite.heroLede)
   if (isEmpty(site.agendaNote) || site.agendaNote === demoSite.agendaNote) mark('agendaNote', bandSite.agendaNote)
   if (site.videoNote === demoSite.videoNote) mark('videoNote', bandSite.videoNote)
   if (isEmpty(site.bookingIntro) || site.bookingIntro === demoSite.bookingIntro) mark('bookingIntro', bandSite.bookingIntro)
