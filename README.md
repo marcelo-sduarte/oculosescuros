@@ -177,3 +177,10 @@ The approved choice is recorded in `designs/index.html` (a "escolhida" tag and a
 - As entradas ficam na base de dados do site: vários telemóveis podem ler ao mesmo tempo e cada ingresso só entra uma vez. Precisa de internet na porta.
 - Os 150 ingressos de 9 jan 2027 entram pela migração `20261204_183424_portaria_tickets` (só os SHA-256 dos QR, a partir de `src/data/ingressos-2027-01-09.json`; os códigos secretos não estão no repositório).
 - Para anular uma entrada lida por engano: `/admin` → Ingressos → apagar "Entrada às".
+
+## Verificação em dois passos (`payload-totp`)
+
+- Opcional por conta: em `/admin` → a sua conta → **Authenticator app** → configurar, e ler o QR com Google Authenticator, Microsoft Authenticator ou outra app.
+- Depois disso, o login (no `/admin` e na `/portaria`) pede a palavra-passe e o código de 6 dígitos. Sem o código a conta não edita nada nem usa o leitor.
+- 5 códigos errados bloqueiam a conta por 10 minutos. Só a Administração pode desbloquear contas.
+- Se perder o telemóvel: outra conta de Administração abre a sua conta no `/admin` e remove o autenticador.

@@ -3,13 +3,20 @@ import type { Access, FieldAccess } from 'payload'
 /** Staff roles. `portaria` only scans tickets at the door; `admin` (or an account with no role yet) edits the site. */
 export type StaffRole = 'admin' | 'portaria'
 
-type MaybeUser = { collection?: string; role?: string | null } | null | undefined
+type MaybeUser = { collection?: string; role?: string | null; hasTotp?: boolean | null; _strategy?: string } | null | undefined
+
+/**
+ * Two-step login (payload-totp): an account that has an authenticator app set up only counts as
+ * logged in once its code was entered (the session then comes from the "totp" strategy).
+ */
+export const totpDone = (user: MaybeUser): boolean =>
+  Boolean(user) && (!user?.hasTotp || user?._strategy === 'totp' || user?._strategy === 'api-key')
 
 /** True for site editors. Door staff are logged in but are not editors. */
-export const isEditor = (user: MaybeUser): boolean => Boolean(user) && user?.role !== 'portaria'
+export const isEditor = (user: MaybeUser): boolean => totpDone(user) && user?.role !== 'portaria'
 
 /** True for anyone allowed to use the ticket scanner: editors and door staff. */
-export const canScan = (user: MaybeUser): boolean => Boolean(user) && (user?.role === 'portaria' || isEditor(user))
+export const canScan = (user: MaybeUser): boolean => totpDone(user)
 
 export const anyone: Access = () => true
 

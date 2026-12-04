@@ -4,6 +4,7 @@ import { en } from '@payloadcms/translations/languages/en'
 import { pt } from '@payloadcms/translations/languages/pt'
 import path from 'path'
 import { buildConfig } from 'payload'
+import { payloadTotp } from 'payload-totp'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
@@ -64,6 +65,15 @@ export default buildConfig({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+    // Two-step login with an authenticator app, optional per account (/admin → account → Authenticator).
+    // Its access wrapper is off: our own access rules (src/access) check the code step themselves,
+    // so public pages keep working. Keep this plugin last.
+    payloadTotp({
+      collection: 'users',
+      disableAccessWrapper: true,
+      forceWhiteBackgroundOnQrCode: true,
+      totp: { issuer: 'Óculos Escuros' },
     }),
   ],
 })

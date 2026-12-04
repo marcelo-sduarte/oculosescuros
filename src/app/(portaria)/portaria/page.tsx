@@ -15,7 +15,9 @@ export default async function PortariaPage() {
   const { payload, user, scanner, editor } = await getStaff()
   const event = { name: EVENT.name, label: eventLabel() }
 
-  if (!user || !scanner) return <StaffLogin event={event} />
+  if (!user) return <StaffLogin event={event} />
+  // Password accepted, but this account also uses an authenticator app.
+  if (!scanner) return <StaffLogin event={event} needsCode />
 
   return (
     <DoorScanner
