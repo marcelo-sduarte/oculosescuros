@@ -23,7 +23,7 @@ export const bandMembers: { key: string; name: string; role: string; group: 'ban
   { key: 'kethia', name: 'Kethia Raposo', role: 'Baixo', group: 'banda' },
   { key: 'filipe', name: 'Filipe Damato', role: 'Guitarra', group: 'banda' },
   { key: 'felipe', name: 'Felipe Pinheiro', role: 'Teclados', group: 'banda' },
-  { key: 'herick', name: 'Herick Coutinho', role: 'Técnico de áudio', group: 'tecnica' },
+  { key: 'herick', name: 'Herik Coutinho', role: 'Técnico de áudio', group: 'tecnica' },
   { key: 'andre', name: 'André Silva', role: 'Técnico de áudio', group: 'tecnica' },
 ]
 
