@@ -90,6 +90,14 @@ export const Site: GlobalConfig = {
               ],
             },
             {
+              name: 'bookingPhone',
+              type: 'text',
+              label: 'Telefone / WhatsApp de booking',
+              admin: { placeholder: '+351 927 408 400', description: 'Com indicativo do país. O pedido de data pode ser enviado por WhatsApp para este número.' },
+              validate: (v: unknown) =>
+                v == null || v === '' || (typeof v === 'string' && /^\+?[\d\s().-]{8,20}$/.test(v) && v.replace(/\D/g, '').length >= 9) || 'Escreva o número com indicativo, por exemplo +351 927 408 400.',
+            },
+            {
               name: 'socials',
               type: 'array',
               label: 'Redes',

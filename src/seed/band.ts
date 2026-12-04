@@ -98,13 +98,15 @@ export async function seedBand(payload: Payload): Promise<BandSeedReport> {
   if (isEmpty(site.heroLede) || site.heroLede === demoSite.heroLede) mark('heroLede', bandSite.heroLede)
   if (isEmpty(site.agendaNote) || site.agendaNote === demoSite.agendaNote) mark('agendaNote', bandSite.agendaNote)
   if (site.videoNote === demoSite.videoNote) mark('videoNote', bandSite.videoNote)
-  for (const k of ['season', 'hireTitle', 'formats', 'bookingIntro'] as const) {
+  if (isEmpty(site.bookingIntro) || site.bookingIntro === demoSite.bookingIntro) mark('bookingIntro', bandSite.bookingIntro)
+  for (const k of ['season', 'hireTitle', 'formats'] as const) {
     if (isEmpty(site[k])) mark(k, demoSite[k] as never)
   }
   if (isEmpty(site.bookingWindowEnd)) mark('bookingWindowEnd', dayToPayloadDate(demoSite.bookingWindowEnd))
   const socials = [...(site.socials ?? [])].map(({ label, url }) => ({ label, url }))
   for (const s of bandSite.socials) if (!socials.some((x) => x.url?.split('?')[0] === s.url)) socials.push(s)
   if (socials.length !== (site.socials ?? []).length) mark('socials', socials)
+  if (isEmpty(site.bookingPhone)) mark('bookingPhone', bandSite.bookingPhone)
   if (site.demoNotices !== false) mark('demoNotices', false)
   await payload.updateGlobal({ slug: 'site', data: { ...set, seededAt: site.seededAt ?? new Date().toISOString() } })
   return report

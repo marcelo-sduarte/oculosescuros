@@ -77,10 +77,28 @@ export function summaryRows(d: BookingDraft): [string, string][] {
  */
 export function bookingMailto(to: string, d: BookingDraft, bandName: string): string {
   const subject = `Pedido de data · ${bandName}${d.data ? ` · ${d.data}` : ''}`
-  const lines = [
+  return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestLines(d).join('\n'))}`
+}
+
+function requestLines(d: BookingDraft): string[] {
+  return [
     ...summaryRows(d).map(([k, v]) => `${k}: ${v}`),
     d.espaco ? `Espaço: ${d.espaco}` : '',
     d.mensagem.trim() ? `\n${d.mensagem.trim()}` : '',
   ].filter(Boolean)
-  return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
+}
+
+/** Digits only, for wa.me and tel: links ("+351 927 408 400" → "351927408400"). */
+export const phoneDigits = (phone: string) => phone.replace(/\D/g, '')
+
+/** "+351 927 408 400" → "tel:+351927408400". */
+export const telHref = (phone: string) => `tel:+${phoneDigits(phone)}`
+
+/**
+ * A WhatsApp link (wa.me) that opens a chat with the band's booking number, the request filled in.
+ * Like the mailto link, nothing is sent until the visitor presses send in WhatsApp.
+ */
+export function bookingWhatsApp(phone: string, d: BookingDraft, bandName: string): string {
+  const text = [`Olá! Pedido de data para ${bandName}:`, '', ...requestLines(d)].join('\n')
+  return `https://wa.me/${phoneDigits(phone)}?text=${encodeURIComponent(text)}`
 }

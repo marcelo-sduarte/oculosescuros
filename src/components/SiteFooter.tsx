@@ -1,3 +1,4 @@
+import { telHref } from '@/lib/booking'
 import type { Credit, SiteSettings } from '@/lib/types'
 
 const pending = 'email a confirmar pela banda'
@@ -13,7 +14,17 @@ export function SiteFooter({ site, credits }: { site: SiteSettings; credits: Cre
       <dl className="contacts">
         <div>
           <dt>Booking</dt>
-          <dd>{site.bookingEmail ? <a href={`mailto:${site.bookingEmail}`}>{site.bookingEmail}</a> : pending}</dd>
+          <dd>
+            {site.bookingPhone || site.bookingEmail ? (
+              <>
+                {site.bookingPhone ? <a href={telHref(site.bookingPhone)}>{site.bookingPhone}</a> : null}
+                {site.bookingPhone && site.bookingEmail ? ' · ' : null}
+                {site.bookingEmail ? <a href={`mailto:${site.bookingEmail}`}>{site.bookingEmail}</a> : null}
+              </>
+            ) : (
+              pending
+            )}
+          </dd>
         </div>
         <div>
           <dt>Imprensa</dt>

@@ -56,6 +56,8 @@ export const bandRelease = {
 }
 
 export const bandSite = {
+  bookingPhone: '+351 927 408 400',
+  bookingIntro: 'Três passos, dois minutos. No fim, envie o pedido à banda pelo WhatsApp.',
   heroLede: 'Axé, pagode baiano e muito Carnaval. Uma banda de brasileiros em Portugal que leva a festa de Salvador para o palco.',
   heroImage: 'percussao-trio' as BandPhotoKey,
   hireImage: 'banda-guitarras' as BandPhotoKey,
