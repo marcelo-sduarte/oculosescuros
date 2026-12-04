@@ -16,12 +16,12 @@ export const bandPhotos: Record<BandPhotoKey, { title: string; alt: string }> = 
 }
 
 export const bandMembers: { key: string; name: string; role: string; group: 'banda' | 'tecnica' }[] = [
-  { key: 'thays', name: 'Thays Fiorin', role: 'Voz', group: 'banda' },
+  { key: 'thays', name: 'Thais Rosaf', role: 'Voz', group: 'banda' },
   { key: 'cledson', name: 'Cledson Raposo', role: 'Percussão e direção musical', group: 'banda' },
   { key: 'mirian', name: 'Mirian Regina', role: 'Percussão', group: 'banda' },
   { key: 'marcelo', name: 'Marcelo Duarte', role: 'Bateria', group: 'banda' },
   { key: 'kethia', name: 'Kethia Raposo', role: 'Baixo', group: 'banda' },
-  { key: 'filipe', name: 'Filipe Rodrigues', role: 'Guitarra', group: 'banda' },
+  { key: 'filipe', name: 'Filipe Damato', role: 'Guitarra', group: 'banda' },
   { key: 'felipe', name: 'Felipe Pinheiro', role: 'Teclados', group: 'banda' },
   { key: 'herick', name: 'Herick Coutinho', role: 'Técnico de áudio', group: 'tecnica' },
   { key: 'andre', name: 'André Silva', role: 'Técnico de áudio', group: 'tecnica' },

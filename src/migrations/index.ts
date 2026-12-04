@@ -5,6 +5,7 @@ import * as migration_20261204_182000_hero_lede from './20261204_182000_hero_led
 import * as migration_20261204_183424_portaria_tickets from './20261204_183424_portaria_tickets';
 import * as migration_20261204_190203_dois_fatores from './20261204_190203_dois_fatores';
 
+import * as migration_20261204_193500_member_names from './20261204_193500_member_names';
 export const migrations = [
   {
     up: migration_20261029_214922_initial.up,
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261204_190203_dois_fatores.up,
     down: migration_20261204_190203_dois_fatores.down,
     name: '20261204_190203_dois_fatores'
+  },
+  {
+    up: migration_20261204_193500_member_names.up,
+    down: migration_20261204_193500_member_names.down,
+    name: '20261204_193500_member_names'
   },
 ];
