@@ -26,7 +26,8 @@ jobs:
   # Self-hosted runner on 192.168.1.60 (label oculos-staging). See deploy/STAGING.md.
   deploy:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Only when the repository variable STAGING_DEPLOY is 'true' (the site is hosted on Vercel otherwise).
+    if: vars.STAGING_DEPLOY == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oculos-staging]
     concurrency:
       group: deploy-staging

@@ -1,4 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { en } from '@payloadcms/translations/languages/en'
 import { pt } from '@payloadcms/translations/languages/pt'
 import path from 'path'
@@ -33,7 +34,8 @@ export default buildConfig({
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: sqliteAdapter({
-    client: { url: process.env.DATABASE_URL || 'file:./data/oculos-escuros.db' },
+    // Local file by default. On Vercel: a Turso (libSQL) URL, libsql://…, plus DATABASE_AUTH_TOKEN.
+    client: { url: process.env.DATABASE_URL || 'file:./data/oculos-escuros.db', authToken: process.env.DATABASE_AUTH_TOKEN || undefined },
     // Schema changes go through migrations (src/migrations), in development too.
     push: false,
     migrationDir: path.resolve(dirname, 'migrations'),
@@ -41,4 +43,13 @@ export default buildConfig({
     prodMigrations: migrations,
   }),
   sharp,
+  plugins: [
+    // On Vercel the disk is read-only, so uploads go to Vercel Blob when its token is set.
+    // Files are still served through /api/media/file/… (same origin), like local uploads.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  ],
 })
