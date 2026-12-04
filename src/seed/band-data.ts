@@ -58,7 +58,7 @@ export const bandRelease = {
 export const bandSite = {
   bookingPhone: '+351 927 408 400',
   bookingIntro: 'Três passos, dois minutos. No fim, envie o pedido à banda pelo WhatsApp.',
-  heroLede: 'Axé, pagode baiano e muito Carnaval. Uma banda de brasileiros em Portugal que leva a festa de Salvador para o palco.',
+  heroLede: 'A primeira banda de Axé Music de Portugal. Trazemos um pouco do Carnaval do Brasil, com os sucessos do axé e do samba-reggae.',
   heroImage: 'percussao-trio' as BandPhotoKey,
   hireImage: 'banda-guitarras' as BandPhotoKey,
   bookingImage: 'teclado-bateria' as BandPhotoKey,

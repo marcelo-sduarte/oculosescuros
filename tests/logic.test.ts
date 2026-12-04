@@ -6,6 +6,7 @@ import { checkDate, dateHint, defaultCheckDay } from '@/lib/availability'
 import { bookingMailto, bookingWhatsApp, emptyDraft, firstInvalid, summaryRows, telHref, validateStep } from '@/lib/booking'
 import { dayInZone, fmt, isISODay } from '@/lib/dates'
 import { gigICS } from '@/lib/ics'
+import { spotifyEmbedUrl } from '@/lib/spotify'
 import { bookingWindow } from '@/lib/map'
 import type { Gig, Hold } from '@/lib/types'
 import { demoConcerts, demoHolds } from '@/seed/demo-data'
@@ -133,5 +134,18 @@ describe('.ics', () => {
     expect(ics).toContain('SUMMARY:Óculos Escuros · Cais\\, do\; Som (DEMO)')
     expect(ics).toContain('DESCRIPTION:Data de demonstração')
     expect(ics.split('\r\n')[0]).toBe('BEGIN:VCALENDAR')
+  })
+})
+
+describe('spotify', () => {
+  it('turns open.spotify.com links into embed URLs and ignores the rest', () => {
+    expect(spotifyEmbedUrl('https://open.spotify.com/artist/65q4m0kjz1ZwrLvVYPiLdZ?si=JB5QzhONTwGh4AeMLhynMQ')).toBe(
+      'https://open.spotify.com/embed/artist/65q4m0kjz1ZwrLvVYPiLdZ?theme=0',
+    )
+    expect(spotifyEmbedUrl('https://open.spotify.com/intl-pt/album/1234567890abcdefghijkl')).toBe(
+      'https://open.spotify.com/embed/album/1234567890abcdefghijkl?theme=0',
+    )
+    expect(spotifyEmbedUrl('https://www.youtube.com/watch?v=x')).toBeNull()
+    expect(spotifyEmbedUrl(null)).toBeNull()
   })
 })

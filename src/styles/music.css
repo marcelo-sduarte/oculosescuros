@@ -11,6 +11,10 @@
 .rel-cover::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 170deg at 50% -20%, transparent 0deg, rgba(255, 220, 140, .22) 5deg, rgba(255, 220, 140, .22) 15deg, transparent 20deg); mix-blend-mode: screen; pointer-events: none; }
 .rel-cover-t { position: absolute; right: 1.2rem; bottom: 1rem; text-align: right; font: 900 clamp(3rem, 7vw, 5.5rem)/.82 var(--display); text-transform: uppercase; color: var(--sun); }
 .rel-cover-t.is-long { left: 1.2rem; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: .9; text-wrap: balance; }
+.spotify { display: block; width: 100%; margin-top: 1.2rem; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+.spotify-open { margin-top: 1.2rem; display: inline-flex; gap: .6rem; align-items: center; padding: .8rem 1.3rem; border: 0; border-radius: 999px; background: #1ed760; color: #04120a; font: 700 .95rem/1 var(--body); cursor: pointer; transition: transform .2s; }
+.spotify-open:hover { transform: translateY(-2px); }
+.spotify-open:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 .stream-demo { color: var(--paper); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) {
   .music { grid-template-columns: 1fr; }
